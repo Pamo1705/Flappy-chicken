@@ -1,25 +1,35 @@
 # Flappy Chicken — Sky Rush! 🐔
 
-Ein kleines, responsives Flappy-Arcade-Spiel mit Vogel-Skins, Münzen und Power-ups.
+<p align="center">
+  <a href="https://pamo1705.github.io/Flappy-chicken/">
+    <img alt="Jetzt spielen" src="https://img.shields.io/badge/▶%20JETZT%20SPIELEN-Flappy%20Chicken-ffb52e?style=for-the-badge&logo=github&logoColor=white">
+  </a>
+</p>
 
-## Spielen
+Ein buntes, responsives Flappy-Arcade-Spiel: Fliege mit deinem Lieblingsvogel durch grüne Röhren, sammle Münzen und aktiviere starke Power-ups!
 
-Öffne `index.html lokal im Browser oder aktiviere GitHub Pages:
+## 🕹️ Spielen
 
-1. Repository **Settings → Pages** öffnen.
-2. Unter **Build and deployment** die Quelle **Deploy from a branch** wählen.
-3. Branch **main**, Ordner **/(root)** auswählen und speichern.
-4. Nach dem Deployment ist das Spiel unter `https://pamo1705.github.io/Flappy-chicken/` erreichbar.
+**[▶ Flappy Chicken jetzt spielen](https://pamo1705.github.io/Flappy-chicken/)**
 
-## Steuerung
+Funktioniert direkt im Browser auf Smartphone, Tablet und Desktop. Für das beste Erlebnis kannst du im Spiel den **⛶ Vollbild**-Button verwenden.
 
-- Tippen/Klicken oder **Leertaste**, **Pfeil hoch** bzw. **W**: Fliegen.
+## 🎮 Steuerung
 
-## Features
+- **Tippen/Klicken** oder **Leertaste**, **Pfeil hoch**, **W**: Fliegen
+- **Vollbild**-Button: Spiel auf den ganzen Bildschirm erweitern
+- Auf Mobilgeräten: Hoch- und Querformat werden unterstützt
 
-- Huhn plus acht freischaltbare Vogel-Skins
-- Münzen und lokaler Highscore
+## ✨ Features
+
+- Huhn plus acht freischaltbare Vogel-Skins mit eigenem Look
+- Münzen, Shop und lokaler Highscore
 - Schild, Magnet, Zeitlupe und doppelte Münzen
+- Klassische grüne Flappy-Röhren mit glänzenden Kanten
 - Steigender Schwierigkeitsgrad
-- Touch- und Desktop-Steuerung
+- Responsive Darstellung für Handy, Tablet und Desktop
 - Fortschritt wird lokal im Browser gespeichert
+
+## 🚀 Lokal starten
+
+Repository herunterladen und `index.html` im Browser öffnen. Alternativ GitHub Pages für den Branch `main` und den Ordner `/(root)` aktivieren.
