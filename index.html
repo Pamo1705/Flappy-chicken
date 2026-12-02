@@ -135,7 +135,7 @@ if(wingFrame===0){px(-19,-12,13,7,'#382b24');px(-17,-11,10,5,c[2]);px(-14,-10,5,
 else if(wingFrame===1){px(-20,-3,13,9,'#382b24');px(-18,-2,10,6,c[2]);px(-15,0,5,3,c[1])}
 else{px(-19,3,13,8,'#382b24');px(-17,4,10,5,c[2]);px(-14,5,5,2,c[1])}
 px(-7,-15,12,6,c[0]);
-if(state==='dying'||state==='over'){
+if(state==='dying'||state==='lying'||state==='over'){
  px(7,-8,2,2,'#fff');px(9,-6,2,2,'#fff');px(11,-4,2,2,'#fff');px(13,-2,2,2,'#fff');px(13,-8,2,2,'#fff');px(11,-6,2,2,'#fff');px(9,-4,2,2,'#fff');px(7,-2,2,2,'#fff');
 }else{px(7,-7,7,7,'#fff');px(11,-5,3,4,'#252525')}
 px(17,-2,9,5,c[2]);px(18,3,6,3,'#9b4929');
@@ -157,7 +157,7 @@ function end(){if(state!=='playing')return;state='dying';deathTimer=0;bird.vy=-2
 function finishDeath(){state='lying';deathTimer=0;bird.y=350;bird.vy=0;bird.rot=1.5708;best=Math.max(best,score);persist()}
 function showGameOver(){state='over';$('hud').classList.add('hidden');$('gameover').classList.remove('hidden');$('finalScore').textContent=score;$('finalCoins').textContent=runCoins;$('bestEnd').textContent=best}
 function update(dt){
-if(state==='lying'){deathTimer+=dt;if(deathTimer>=85)showGameOver();return}
+if(state==='lying'){deathTimer+=dt;if(deathTimer>=120)showGameOver();return}
 if(state==='dying'){deathTimer+=dt;bird.vy+=.34*dt;bird.y+=bird.vy*dt;bird.rot=Math.min(1.5708,bird.rot+.075*dt);if(bird.y>=350||deathTimer>95){bird.y=350;finishDeath()}return}
 if(state!=='playing')return;frame++;let slow=power.slow?0.55:1;let v=speed*slow;bird.vy+=.24*slow;bird.y+=bird.vy*slow;bird.rot=Math.min(.9,Math.max(-.55,bird.vy*.09));
 if(frame%128===0)spawn();pipes.forEach(p=>{p.x-=v;if(!p.passed&&p.x+62<bird.x){p.passed=true;score++;$('score').textContent=score;speed=Math.min(5.2,3.1+score*.045);gap=Math.max(96,118-score*.45)}});
