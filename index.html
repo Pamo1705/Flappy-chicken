@@ -59,7 +59,7 @@ function reset(){score=0;runCoins=0;frame=0;speed=2.8;gap=170;pipes=[];coins=[];
 function start(){reset();state='playing';$('menu').classList.add('hidden');$('gameover').classList.add('hidden');$('skins').classList.add('hidden');$('hud').classList.remove('hidden');flap()}
 function flap(){if(state!=='playing')return;bird.vy=-6.1;for(let i=0;i<4;i++)particles.push({x:bird.x-15,y:bird.y+rand(-8,8),vx:rand(-2,0),vy:rand(-1,1),life:20})}
 function spawn(){let top=rand(90,300);pipes.push({x:W+20,top,bottom:top+gap,passed:false});let cy=top+gap/2;coins.push({x:W+105,y:cy+rand(-28,28),taken:false});if(Math.random()<.58){let types=['shield','magnet','slow','double'];items.push({x:W+175,y:rand(130,470),type:types[Math.floor(Math.random()*4)]})}}
-function activate(type){power[type]=type==='shield'?1: type==='magnet'?600: type==='slow'?420:600;let labels={shield:'🛡️ SCHILD AKTIV',magnet:'🧲 MÜNZMAGNET',slow:'⏱️ ZEITLUPE',double:'✖2 MÜNZEN'};$('powerLabel').textContent=labels[type];$('powerLabel').style.display='block'}
+function activate(type){power[type]=type==='shield'?300: type==='magnet'?600: type==='slow'?420:600;let labels={shield:'🛡️ SCHILD AKTIV',magnet:'🧲 MÜNZMAGNET',slow:'⏱️ ZEITLUPE',double:'✖2 MÜNZEN'};$('powerLabel').textContent=labels[type];$('powerLabel').style.display='block'}
 function collect(){runCoins++;wallet+=power.double?2:1;$('runCoins').textContent=runCoins;persist()}
 function end(){if(state!=='playing')return;state='over';best=Math.max(best,score);persist();$('hud').classList.add('hidden');$('gameover').classList.remove('hidden');$('finalScore').textContent=score;$('finalCoins').textContent=runCoins;$('bestEnd').textContent=best}
 function update(dt){if(state!=='playing')return;frame++;let slow=power.slow?0.55:1;let v=speed*slow;bird.vy+=.34*slow;bird.y+=bird.vy*slow;bird.rot=Math.min(.9,Math.max(-.55,bird.vy*.09));
@@ -70,7 +70,7 @@ pipes=pipes.filter(p=>p.x>-90);coins=coins.filter(c=>c.x>-30&&!c.taken);items=it
 for(const k of Object.keys(power))if(power[k]>0){power[k]--;if(power[k]===0){if(k==='shield'){}else{$('powerLabel').style.display='none'}}}
 particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.life--});particles=particles.filter(p=>p.life>0);
 let hit=bird.y>548||bird.y<0;for(const p of pipes){if(bird.x+17>p.x&&bird.x-17<p.x+62&&(bird.y-15<p.top||bird.y+15>p.bottom))hit=true}
-if(hit){if(power.shield){power.shield=0;bird.y=Math.max(30,Math.min(530,bird.y));bird.vy=-3}else end()}
+if(hit){if(power.shield){power.shield=0;bird.y=280;bird.x=112;bird.vy=-4; pipes=pipes.filter(p=>p.x>bird.x+24)}else end()}
 }
 function loop(t){let dt=Math.min(32,t-last||16);last=t;if(state==='playing')update(dt/16);render(t);requestAnimationFrame(loop)}
 function showSkins(){stateBeforeSkins=state;$('menu').classList.add('hidden');$('gameover').classList.add('hidden');$('skins').classList.remove('hidden');drawSkins()}
