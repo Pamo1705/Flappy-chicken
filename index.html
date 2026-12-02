@@ -57,13 +57,32 @@ canvas{width:100%;height:100%;object-fit:fill;touch-action:none;image-rendering:
  .skin-grid{max-height:34dvh}
 }
 
+
+/* Pixel-art menu, buttons, HUD and coin styling */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+:root{--ink:#302b45;--cream:#fff2b8;--orange:#f18a35;--gold:#ffd83d}
+body{font-family:'VT323',monospace;background:linear-gradient(180deg,#79d5e5,#b5edce)}
+.brand{font-family:'Press Start 2P',monospace;font-size:12px;line-height:1.7;text-shadow:2px 2px #fff}
+.pill,.hud span,.power{border:3px solid #302b45;border-radius:0;background:#fff2b8;box-shadow:4px 4px 0 #302b45;font-family:'Press Start 2P',monospace;font-size:10px;padding:9px 10px}
+.stage{border:5px solid #302b45;border-radius:0;box-shadow:6px 6px 0 #302b45,12px 12px 0 #4b8c83}
+.overlay{backdrop-filter:none;background:#17233b66}
+.panel{background:#fff2b8;border:5px solid #302b45;border-radius:0;box-shadow:7px 7px 0 #302b45,12px 12px 0 #17233b66}
+h1,h2{font-family:'Press Start 2P',monospace;letter-spacing:-1px;text-shadow:3px 3px #d98b42;color:#e87532}
+h1{font-size:clamp(18px,5vw,27px);line-height:1.55}h2{font-size:15px;line-height:1.6}
+p{font-size:22px;line-height:1.1}
+button{font-family:'Press Start 2P',monospace;font-size:10px!important;line-height:1.7;border:3px solid #302b45;border-radius:0;background:#ffd83d;color:#302b45;box-shadow:4px 4px 0 #302b45;transition:none}
+button:active{transform:translate(3px,3px);box-shadow:1px 1px #302b45}button.secondary{background:#d6f1dc;box-shadow:4px 4px #302b45}
+.actions{gap:12px}.mascot{filter:none;image-rendering:pixelated}
+.map-picker button{font-size:9px!important}.skin-grid{gap:9px}.skin{background:#fff8d8;border:3px solid #302b45;border-radius:0;box-shadow:3px 3px #302b45;font-family:'Press Start 2P',monospace;font-size:9px}.skin.selected{border-color:#e87532;background:#ffe59a;box-shadow:3px 3px #e87532}.skin .bird{font-size:30px;filter:contrast(1.15)}.skin small{font-family:'VT323',monospace;font-size:17px}.skin button{font-size:8px!important;padding:6px 4px}
+.hud span{font-size:10px}.footer{font-family:'Press Start 2P',monospace;font-size:8px;color:#304c55}.pixel-coin{display:inline-block;color:#f5a900;font-family:'Press Start 2P',monospace;font-size:15px;line-height:1;text-shadow:1px 1px #7a4b16,2px 2px #302b45}
+.hint{font-family:'VT323',monospace;font-size:18px}
 </style></head>
 <body><main class="shell">
-<div class="topbar"><div class="brand">🐣 FLAPPY CHICKEN</div><div class="top-actions"><div class="pill">🪙 <b id="wallet">0</b></div><button class="secondary" id="fullscreen" type="button" aria-label="Vollbild umschalten">⛶ Vollbild</button></div></div>
+<div class="topbar"><div class="brand">🐣 FLAPPY CHICKEN</div><div class="top-actions"><div class="pill"><span class="pixel-coin">◆</span> <b id="wallet">0</b></div><button class="secondary" id="fullscreen" type="button" aria-label="Vollbild umschalten">⛶ Vollbild</button></div></div>
 <div class="stage"><canvas id="game" width="700" height="394" aria-label="Flappy Chicken Spiel"></canvas>
-<div class="hud hidden" id="hud"><span>⭐ <b id="score">0</b></span><span>🪙 <b id="runCoins">0</b></span></div><div class="power" id="powerLabel"></div>
+<div class="hud hidden" id="hud"><span>⭐ <b id="score">0</b></span><span><span class="pixel-coin">◆</span> <b id="runCoins">0</b></span></div><div class="power" id="powerLabel"></div>
 <div class="overlay" id="menu"><div class="panel"><div class="mascot" id="menuBird">🐔</div><h1>FLAPPY<br>CHICKEN!</h1><p>Flieg durch die Röhren, sammle Münzen und werde zur Hühner-Legende!</p><div class="map-picker"><button class="secondary" id="mapPrev" type="button">◀</button><span class="pill" id="mapName">☀️ Pixel-Wiese</span><button class="secondary" id="mapNext" type="button">▶</button></div><div class="pill">🏆 Best: <b id="bestMenu">0</b></div><div class="actions"><button class="wide" id="play">▶ LOSFLIEGEN</button><button class="secondary wide" id="openSkins">🎨 VOGEL-SKINS</button></div><p class="hint">Tippen / Klicken / Leertaste zum Fliegen</p></div></div>
-<div class="overlay hidden" id="gameover"><div class="panel"><div class="mascot">💥🐥</div><h2>FLUG BEENDET!</h2><p>Dein Score: <b id="finalScore">0</b><br>Gesammelte Münzen: 🪙 <b id="finalCoins">0</b></p><div class="pill">🏆 Best: <b id="bestEnd">0</b></div><div class="actions"><button class="wide" id="retry">↻ NOCHMAL</button><button class="secondary wide" id="endSkins">🎨 SKINS</button><button class="secondary wide" id="home">⌂ HAUPTMENÜ</button></div></div></div>
+<div class="overlay hidden" id="gameover"><div class="panel"><div class="mascot">💥🐥</div><h2>FLUG BEENDET!</h2><p>Dein Score: <b id="finalScore">0</b><br>Gesammelte Münzen: <span class="pixel-coin">◆</span> <b id="finalCoins">0</b></p><div class="pill">🏆 Best: <b id="bestEnd">0</b></div><div class="actions"><button class="wide" id="retry">↻ NOCHMAL</button><button class="secondary wide" id="endSkins">🎨 SKINS</button><button class="secondary wide" id="home">⌂ HAUPTMENÜ</button></div></div></div>
 <div class="overlay hidden" id="skins"><div class="panel"><h2>🐦 VOGEL-GARDE</h2><p class="hint">Wähle deinen Flug-Look!</p><div class="skin-grid" id="skinGrid"></div><div class="actions"><button class="secondary wide" id="closeSkins">ZURÜCK</button></div></div></div>
 </div><div class="footer"><span>⚡ Power-ups: Schild · Magnet · Zeitlupe · 2× Münzen</span><span>Sky Rush v1.0</span></div>
 </main>
@@ -71,9 +90,9 @@ canvas{width:100%;height:100%;object-fit:fill;touch-action:none;image-rendering:
 (()=>{
 const $=id=>document.getElementById(id),canvas=$('game'),ctx=canvas.getContext('2d');
 const W=700,H=394,maps=[{id:'day',name:'☀️ Pixel-Wiese',sky:'#72c5d0',ground:'#83c85b',night:false,city:false},{id:'night',name:'🌙 Neon-Nacht',sky:'#17264f',ground:'#164b43',night:true,city:true},{id:'sunset',name:'🌇 Sonnenuntergang',sky:'#ef9b79',ground:'#7eae55',night:false,city:true},{id:'ice',name:'❄️ Eiswelt',sky:'#9edcf0',ground:'#d8f5ee',night:false,city:false},{id:'space',name:'🚀 Weltraum',sky:'#17153f',ground:'#34306d',night:true,city:false}],skins=[
-{id:'chicken',name:'Chicken',emoji:'🐔',cost:0},{id:'duck',name:'Ente',emoji:'🦆',cost:35},{id:'owl',name:'Eule',emoji:'🦉',cost:55},
-{id:'parrot',name:'Papagei',emoji:'🦜',cost:80},{id:'penguin',name:'Pinguin',emoji:'🐧',cost:100},{id:'eagle',name:'Adler',emoji:'🦅',cost:130},
-{id:'flamingo',name:'Flamingo',emoji:'🦩',cost:160},{id:'peacock',name:'Pfau',emoji:'🦚',cost:190},{id:'phoenix',name:'Phönix',emoji:'🔥',cost:240}
+{id:'chicken',name:'Chicken',emoji:'🐔',cost:0},{id:'duck',name:'Ente',emoji:'🦆',cost:20},{id:'owl',name:'Eule',emoji:'🦉',cost:30},
+{id:'parrot',name:'Papagei',emoji:'🦜',cost:45},{id:'penguin',name:'Pinguin',emoji:'🐧',cost:60},{id:'eagle',name:'Adler',emoji:'🦅',cost:75},
+{id:'flamingo',name:'Flamingo',emoji:'🦩',cost:90},{id:'peacock',name:'Pfau',emoji:'🦚',cost:110},{id:'phoenix',name:'Phönix',emoji:'🔥',cost:140}
 ];
 let saved={};try{saved=JSON.parse(localStorage.getItem('flappyChickenSave')||'{}')}catch{}
 let wallet=saved.wallet||0,best=saved.best||0,unlocked=saved.unlocked||['chicken'],selected=saved.selected||'chicken',mapIndex=Math.max(0,maps.findIndex(m=>m.id===saved.map));
@@ -172,7 +191,7 @@ if(hit){if(power.shield){power.shield=0;bird.y=190;bird.x=112;bird.vy=-4; pipes=
 function loop(t){let dt=Math.min(32,t-last||16);last=t;if(state==='playing'||state==='dying'||state==='lying')update(dt/16);render(t);requestAnimationFrame(loop)}
 function showSkins(){stateBeforeSkins=state;$('menu').classList.add('hidden');$('gameover').classList.add('hidden');$('skins').classList.remove('hidden');drawSkins()}
 let stateBeforeSkins='menu';
-function drawSkins(){$('skinGrid').innerHTML='';for(const s of skins){let own=unlocked.includes(s.id),el=document.createElement('div');el.className='skin'+(selected===s.id?' selected':'');el.innerHTML='<div class="bird">'+s.emoji+'</div><b>'+s.name+'</b><small>'+(own?(selected===s.id?'✓ Ausgewählt':'Freigeschaltet'):'🪙 '+s.cost)+'</small><button '+(!own&&wallet<s.cost?'disabled':'')+'>'+(own?'AUSWÄHLEN':'KAUFEN')+'</button>';el.querySelector('button').onclick=()=>{if(!own){if(wallet<s.cost)return;wallet-=s.cost;unlocked.push(s.id)}selected=s.id;persist();drawSkins()};$('skinGrid').appendChild(el)}}
+function drawSkins(){$('skinGrid').innerHTML='';for(const s of skins){let own=unlocked.includes(s.id),el=document.createElement('div');el.className='skin'+(selected===s.id?' selected':'');el.innerHTML='<div class="bird">'+s.emoji+'</div><b>'+s.name+'</b><small>'+(own?(selected===s.id?'✓ Ausgewählt':'Freigeschaltet'):'◆ '+s.cost)+'</small><button '+(!own&&wallet<s.cost?'disabled':'')+'>'+(own?'AUSWÄHLEN':'KAUFEN')+'</button>';el.querySelector('button').onclick=()=>{if(!own){if(wallet<s.cost)return;wallet-=s.cost;unlocked.push(s.id)}selected=s.id;persist();drawSkins()};$('skinGrid').appendChild(el)}}
 $('play').onclick=start;$('retry').onclick=start;$('openSkins').onclick=showSkins;$('endSkins').onclick=showSkins;$('closeSkins').onclick=()=>{$('skins').classList.add('hidden');if(stateBeforeSkins==='over')$('gameover').classList.remove('hidden');else $('menu').classList.remove('hidden');persist()};
 $('home').onclick=()=>{state='menu';$('gameover').classList.add('hidden');$('menu').classList.remove('hidden');$('hud').classList.add('hidden');persist()};
 canvas.addEventListener('pointerdown',e=>{e.preventDefault();if(state==='playing')flap()});
