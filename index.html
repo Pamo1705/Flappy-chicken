@@ -136,7 +136,7 @@ else if(wingFrame===1){px(-20,-3,13,9,'#382b24');px(-18,-2,10,6,c[2]);px(-15,0,5
 else{px(-19,3,13,8,'#382b24');px(-17,4,10,5,c[2]);px(-14,5,5,2,c[1])}
 px(-7,-15,12,6,c[0]);
 if(state==='dying'||state==='over'){
- px(7,-8,8,2,'#fff');px(7,-2,8,2,'#fff');px(7,-8,2,8,'#fff');px(13,-8,2,8,'#fff');
+ px(7,-8,2,2,'#fff');px(9,-6,2,2,'#fff');px(11,-4,2,2,'#fff');px(13,-2,2,2,'#fff');px(13,-8,2,2,'#fff');px(11,-6,2,2,'#fff');px(9,-4,2,2,'#fff');px(7,-2,2,2,'#fff');
 }else{px(7,-7,7,7,'#fff');px(11,-5,3,4,'#252525')}
 px(17,-2,9,5,c[2]);px(18,3,6,3,'#9b4929');
 if(skin.id==='chicken'){px(-5,-19,5,6,'#e94d42');px(1,-21,5,7,'#e94d42')}
@@ -167,7 +167,7 @@ particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.life--});particles=particles.filter(
 let hit=bird.y>346||bird.y<0;for(const p of pipes){if(bird.x+17>p.x&&bird.x-17<p.x+62&&(bird.y-15<p.top||bird.y+15>p.bottom))hit=true}
 if(hit){if(power.shield){power.shield=0;bird.y=190;bird.x=112;bird.vy=-4; pipes=pipes.filter(p=>p.x>bird.x+24)}else end()}
 }
-function loop(t){let dt=Math.min(32,t-last||16);last=t;if(state==='playing')update(dt/16);render(t);requestAnimationFrame(loop)}
+function loop(t){let dt=Math.min(32,t-last||16);last=t;if(state==='playing'||state==='dying')update(dt/16);render(t);requestAnimationFrame(loop)}
 function showSkins(){stateBeforeSkins=state;$('menu').classList.add('hidden');$('gameover').classList.add('hidden');$('skins').classList.remove('hidden');drawSkins()}
 let stateBeforeSkins='menu';
 function drawSkins(){$('skinGrid').innerHTML='';for(const s of skins){let own=unlocked.includes(s.id),el=document.createElement('div');el.className='skin'+(selected===s.id?' selected':'');el.innerHTML='<div class="bird">'+s.emoji+'</div><b>'+s.name+'</b><small>'+(own?(selected===s.id?'✓ Ausgewählt':'Freigeschaltet'):'🪙 '+s.cost)+'</small><button '+(!own&&wallet<s.cost?'disabled':'')+'>'+(own?'AUSWÄHLEN':'KAUFEN')+'</button>';el.querySelector('button').onclick=()=>{if(!own){if(wallet<s.cost)return;wallet-=s.cost;unlocked.push(s.id)}selected=s.id;persist();drawSkins()};$('skinGrid').appendChild(el)}}
