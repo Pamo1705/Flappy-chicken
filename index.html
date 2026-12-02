@@ -76,15 +76,30 @@ button:active{transform:translate(3px,3px);box-shadow:1px 1px #302b45}button.sec
 .map-picker button{font-size:9px!important}.skin-grid{gap:9px}.skin{background:#fff8d8;border:3px solid #302b45;border-radius:0;box-shadow:3px 3px #302b45;font-family:'Press Start 2P',monospace;font-size:9px}.skin.selected{border-color:#e87532;background:#ffe59a;box-shadow:3px 3px #e87532}.skin .bird{font-size:30px;filter:contrast(1.15)}.skin small{font-family:'VT323',monospace;font-size:17px}.skin button{font-size:8px!important;padding:6px 4px}
 .hud span{font-size:10px}.footer{font-family:'Press Start 2P',monospace;font-size:8px;color:#304c55}.pixel-coin{display:inline-block;color:#f5a900;font-family:'Press Start 2P',monospace;font-size:15px;line-height:1;text-shadow:1px 1px #7a4b16,2px 2px #302b45}
 .hint{font-family:'VT323',monospace;font-size:18px}
+
+/* Consistent arcade-pixel typography and icon language */
+body{font-family:'VT323',monospace;letter-spacing:.35px}
+.brand,h1,h2,.pill,.hud span,.power,button,.skin{font-family:'Press Start 2P',monospace}
+.brand{font-size:clamp(9px,2.4vw,12px);letter-spacing:0}
+h1{font-size:clamp(15px,4vw,23px);line-height:1.65;letter-spacing:-1px}
+h2{font-size:clamp(11px,2.8vw,15px);line-height:1.7;letter-spacing:-.5px}
+p,.hint,.footer{font-family:'VT323',monospace;font-size:clamp(18px,3vw,23px);letter-spacing:.4px}
+button{font-size:clamp(8px,1.8vw,10px)!important;letter-spacing:-.4px;text-transform:uppercase}
+.pill,.hud span,.power{font-size:clamp(8px,1.7vw,10px);letter-spacing:-.5px}
+.skin{font-size:8px;letter-spacing:-.7px}
+.skin small{font-family:'VT323',monospace;font-size:17px;letter-spacing:.3px}
+.map-picker .pill{font-size:8px;line-height:1.6}
+.pixel-coin{font-family:'Press Start 2P',monospace;font-size:12px;color:#ffca28;text-shadow:1px 1px #8b5417,2px 2px #302b45}
+.mascot{font-family:'VT323',monospace}
 </style></head>
 <body><main class="shell">
 <div class="topbar"><div class="brand">🐣 FLAPPY CHICKEN</div><div class="top-actions"><div class="pill"><span class="pixel-coin">◆</span> <b id="wallet">0</b></div><button class="secondary" id="fullscreen" type="button" aria-label="Vollbild umschalten">⛶ Vollbild</button></div></div>
 <div class="stage"><canvas id="game" width="700" height="394" aria-label="Flappy Chicken Spiel"></canvas>
 <div class="hud hidden" id="hud"><span>⭐ <b id="score">0</b></span><span><span class="pixel-coin">◆</span> <b id="runCoins">0</b></span></div><div class="power" id="powerLabel"></div>
-<div class="overlay" id="menu"><div class="panel"><div class="mascot" id="menuBird">🐔</div><h1>FLAPPY<br>CHICKEN!</h1><p>Flieg durch die Röhren, sammle Münzen und werde zur Hühner-Legende!</p><div class="map-picker"><button class="secondary" id="mapPrev" type="button">◀</button><span class="pill" id="mapName">☀️ Pixel-Wiese</span><button class="secondary" id="mapNext" type="button">▶</button></div><div class="pill">🏆 Best: <b id="bestMenu">0</b></div><div class="actions"><button class="wide" id="play">▶ LOSFLIEGEN</button><button class="secondary wide" id="openSkins">🎨 VOGEL-SKINS</button></div><p class="hint">Tippen / Klicken / Leertaste zum Fliegen</p></div></div>
-<div class="overlay hidden" id="gameover"><div class="panel"><div class="mascot">💥🐥</div><h2>FLUG BEENDET!</h2><p>Dein Score: <b id="finalScore">0</b><br>Gesammelte Münzen: <span class="pixel-coin">◆</span> <b id="finalCoins">0</b></p><div class="pill">🏆 Best: <b id="bestEnd">0</b></div><div class="actions"><button class="wide" id="retry">↻ NOCHMAL</button><button class="secondary wide" id="endSkins">🎨 SKINS</button><button class="secondary wide" id="home">⌂ HAUPTMENÜ</button></div></div></div>
-<div class="overlay hidden" id="skins"><div class="panel"><h2>🐦 VOGEL-GARDE</h2><p class="hint">Wähle deinen Flug-Look!</p><div class="skin-grid" id="skinGrid"></div><div class="actions"><button class="secondary wide" id="closeSkins">ZURÜCK</button></div></div></div>
-</div><div class="footer"><span>⚡ Power-ups: Schild · Magnet · Zeitlupe · 2× Münzen</span><span>Sky Rush v1.0</span></div>
+<div class="overlay" id="menu"><div class="panel"><div class="mascot" id="menuBird">🐔</div><h1>FLAPPY<br>CHICKEN!</h1><p>Flieg durch die Röhren, sammle Münzen und werde zur Hühner-Legende!</p><div class="map-picker"><button class="secondary" id="mapPrev" type="button">◀</button><span class="pill" id="mapName">☀️ Pixel-Wiese</span><button class="secondary" id="mapNext" type="button">▶</button></div><div class="pill">★ BEST: <b id="bestMenu">0</b></div><div class="actions"><button class="wide" id="play">> LOSFLIEGEN</button><button class="secondary wide" id="openSkins">◆ VOGEL-SKINS</button></div><p class="hint">TIPPE / KLICKE / LEERTASTE ZUM FLIEGEN</p></div></div>
+<div class="overlay hidden" id="gameover"><div class="panel"><div class="mascot">× GAME OVER ×</div><h2>FLUG BEENDET!</h2><p>Dein Score: <b id="finalScore">0</b><br>Gesammelte Münzen: <span class="pixel-coin">◆</span> <b id="finalCoins">0</b></p><div class="pill">★ BEST: <b id="bestEnd">0</b></div><div class="actions"><button class="wide" id="retry">↻ NOCHMAL</button><button class="secondary wide" id="endSkins">◆ SKINS</button><button class="secondary wide" id="home">⌂ HAUPTMENÜ</button></div></div></div>
+<div class="overlay hidden" id="skins"><div class="panel"><h2>◆ VOGEL-GARDE</h2><p class="hint">Wähle deinen Flug-Look!</p><div class="skin-grid" id="skinGrid"></div><div class="actions"><button class="secondary wide" id="closeSkins">ZURÜCK</button></div></div></div>
+</div><div class="footer"><span>POWER-UPS: SCHILD · MAGNET · ZEITLUPE · 2× MÜNZEN</span><span>Sky Rush v1.0</span></div>
 </main>
 <script>
 (()=>{
@@ -170,7 +185,7 @@ function reset(){score=0;runCoins=0;frame=0;deathTimer=0;speed=3.1;gap=118;pipes
 function start(){reset();state='playing';$('menu').classList.add('hidden');$('gameover').classList.add('hidden');$('skins').classList.add('hidden');$('hud').classList.remove('hidden');flap()}
 function flap(){if(state!=='playing')return;bird.vy=-5.4;for(let i=0;i<4;i++)particles.push({x:bird.x-15,y:bird.y+rand(-8,8),vx:rand(-2,0),vy:rand(-1,1),life:20})}
 function spawn(){let top=rand(55,205);pipes.push({x:W+20,top,bottom:top+gap,passed:false});let cy=top+gap/2;coins.push({x:W+105,y:cy+rand(-18,18),taken:false});if(Math.random()<.58){let types=['shield','magnet','slow','double'];items.push({x:W+175,y:rand(55,325),type:types[Math.floor(Math.random()*4)]})}}
-function activate(type){power[type]=type==='shield'?300: type==='magnet'?600: type==='slow'?420:600;let labels={shield:'🛡️ SCHILD AKTIV',magnet:'🧲 MÜNZMAGNET',slow:'⏱️ ZEITLUPE',double:'✖2 MÜNZEN'};$('powerLabel').textContent=labels[type];$('powerLabel').style.display='block'}
+function activate(type){power[type]=type==='shield'?300: type==='magnet'?600: type==='slow'?420:600;let labels={shield:'□ SCHILD AKTIV',magnet:'◆ MÜNZMAGNET',slow:'◷ ZEITLUPE',double:'×2 MÜNZEN'};$('powerLabel').textContent=labels[type];$('powerLabel').style.display='block'}
 function collect(){runCoins++;wallet+=power.double?2:1;$('runCoins').textContent=runCoins;persist()}
 function end(){if(state!=='playing')return;state='dying';deathTimer=0;bird.vy=-2.2;bird.rot=.25}
 function finishDeath(){state='lying';deathTimer=0;bird.y=350;bird.vy=0;bird.rot=1.5708;best=Math.max(best,score);persist()}
