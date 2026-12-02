@@ -25,7 +25,7 @@ button:active{transform:translateY(3px);box-shadow:0 2px 0 #d88a32}button.second
 html,body{min-height:100%;overscroll-behavior:none}
 body{min-height:100svh;min-height:100dvh;padding:clamp(8px,2.5vw,22px)}
 .shell{width:min(100%,560px);display:flex;flex-direction:column}
-.stage{width:100%;height:min(76dvh,760px);height:min(76svh,760px);height:min(76dvh,760px);aspect-ratio:700/394;height:auto;width:min(100%,calc(76dvh * 700 / 394));max-height:none;margin-inline:auto}
+.stage{width:min(100%,calc(76dvh * 700 / 394));height:auto;aspect-ratio:700/394;max-height:none;margin-inline:auto}
 .topbar{gap:8px;flex-wrap:wrap}
 .top-actions{display:flex;align-items:center;gap:8px}
 .top-actions button{font-size:14px;padding:8px 11px;border-radius:13px}
@@ -98,7 +98,7 @@ ctx.restore();if(power.shield){ctx.strokeStyle='#75e6ff';ctx.lineWidth=3;ctx.str
 function drawCoin(c){ctx.save();ctx.translate(Math.round(c.x),Math.round(c.y));ctx.fillStyle='#ffcb32';ctx.strokeStyle='#493d2d';ctx.lineWidth=2;ctx.fillRect(-6,-8,12,16);ctx.strokeRect(-6,-8,12,16);ctx.fillStyle='#fff2a1';ctx.fillRect(-2,-5,3,10);ctx.restore()}
 function drawItem(i){const colors={shield:'#6adfff',magnet:'#e98bff',slow:'#9ce47a',double:'#ffca4c'},icons={shield:'🛡️',magnet:'🧲',slow:'⏱️',double:'✖2'};ctx.beginPath();ctx.fillStyle=colors[i.type];ctx.strokeStyle='#fff';ctx.lineWidth=4;ctx.arc(i.x,i.y,17,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.font='18px serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(icons[i.type],i.x,i.y)}
 function render(t=0){ctx.imageSmoothingEnabled=false;drawBg(t);pipes.forEach(pipe);coins.forEach(drawCoin);items.forEach(drawItem);drawBird()}
-function reset(){score=0;runCoins=0;frame=0;speed=2.8;gap=118;pipes=[];coins=[];items=[];particles=[];power={};bird={x:112,y:190,vy:0,rot:0};$('score').textContent=0;$('runCoins').textContent=0;$('powerLabel').style.display='none'}
+function reset(){score=0;runCoins=0;frame=0;speed=3.1;gap=118;pipes=[];coins=[];items=[];particles=[];power={};bird={x:112,y:190,vy:0,rot:0};$('score').textContent=0;$('runCoins').textContent=0;$('powerLabel').style.display='none'}
 function start(){reset();state='playing';$('menu').classList.add('hidden');$('gameover').classList.add('hidden');$('skins').classList.add('hidden');$('hud').classList.remove('hidden');flap()}
 function flap(){if(state!=='playing')return;bird.vy=-5.4;for(let i=0;i<4;i++)particles.push({x:bird.x-15,y:bird.y+rand(-8,8),vx:rand(-2,0),vy:rand(-1,1),life:20})}
 function spawn(){let top=rand(55,205);pipes.push({x:W+20,top,bottom:top+gap,passed:false});let cy=top+gap/2;coins.push({x:W+105,y:cy+rand(-18,18),taken:false});if(Math.random()<.58){let types=['shield','magnet','slow','double'];items.push({x:W+175,y:rand(55,325),type:types[Math.floor(Math.random()*4)]})}}
