@@ -579,49 +579,136 @@ body{min-height:100dvh;align-items:center;padding:clamp(6px,1.5vw,16px)}
 }
 
 
-/* Reliable skin-picker sizing: fixed panel bounds + one scrollable list. */
-#skins.overlay{align-items:center;justify-content:center;overflow:hidden}
+/* Unified menu sizing: one layout system, with scrolling only in the skin list. */
+.overlay{
+  position:absolute!important;inset:0!important;z-index:10;
+  display:flex;align-items:center;justify-content:center;
+  box-sizing:border-box;padding:clamp(7px,1.5vw,16px)!important;
+  overflow:hidden!important;overscroll-behavior:contain;
+  background:linear-gradient(135deg,#17233b88,#17233b66);
+  backdrop-filter:none;
+}
+.overlay.hidden{display:none!important}
+.overlay>.panel{
+  box-sizing:border-box;width:min(94%,470px);max-width:470px;
+  max-height:calc(100% - 8px);min-height:0;height:auto;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+  gap:clamp(4px,.8vh,8px);
+  overflow:hidden!important;padding:clamp(9px,1.8vh,17px) clamp(10px,2vw,20px)!important;
+  border:4px solid #302b45;border-radius:0;background:#fff2b8;
+  box-shadow:6px 6px 0 #302b45,10px 10px 0 #17233b55;text-align:center;
+}
+.overlay>.panel:before{
+  content:"";display:block;flex:0 0 6px;width:100%;height:6px;margin:0 0 4px!important;
+  background:repeating-linear-gradient(90deg,#e87532 0 16px,#ffd83d 16px 32px,#70c8d4 32px 48px,#8ecb70 48px 64px);
+}
+.overlay h1,.overlay h2{text-align:center;margin:0}
+.overlay p{text-align:center;margin:2px 0 5px}
+.overlay .actions{width:100%;max-width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:4px 0 0!important}
+.overlay .actions button{width:100%;min-width:0;min-height:36px;padding:7px 6px;overflow-wrap:anywhere}
+#menu .panel{width:min(92%,460px);gap:clamp(5px,1.2vh,10px);padding:clamp(12px,2.4vw,22px)!important}
+#menu .panel:before{display:none}
+#menu .mascot{font-size:clamp(22px,4vh,34px)!important;line-height:1.1;margin:0!important}
+#menu h1{font-size:clamp(15px,3.2vh,23px)!important;line-height:1.4;margin:0!important}
+#menu p{font-size:clamp(17px,2.5vh,22px)!important;line-height:1.12;margin:2px 0 5px!important;max-width:34ch}
+#menu .map-picker{width:100%;display:grid;grid-template-columns:42px minmax(0,1fr) 42px;gap:8px;margin:3px 0!important}
+#menu .map-picker button{width:100%;min-width:0;min-height:36px;padding:6px}
+#menu .map-picker .pill{min-width:0;width:100%;display:flex;align-items:center;justify-content:center;text-align:center;overflow-wrap:anywhere}
+#menu .panel>.pill{align-self:center}
+#menu .actions{max-width:360px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:5px!important}
+#menu .actions button{min-height:40px}
+#menu .hint{font-size:clamp(14px,2vh,18px)!important;line-height:1.12;margin:0!important}
+#gameover .panel{width:min(92%,440px)}
+#gameover .mascot{font-size:clamp(20px,3.5vh,30px)!important}
+#gameover .actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+#gameover #home{grid-column:1/-1}
+#modePicker .panel{width:min(94%,520px)}
+#modePicker .mode-grid{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:5px 0}
+#modePicker .mode-option{min-width:0;min-height:64px;padding:9px 6px;overflow-wrap:anywhere}
+#modePicker .mode-option small{display:block;font-family:'VT323',monospace;font-size:17px;line-height:1.05;margin-top:4px}
+#modePicker .mode-option.active{outline:3px solid #e87532;outline-offset:1px}
+#settings .panel{width:min(94%,500px)}
+#settings .lang-actions{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;max-width:390px}
+#settings .lang-actions button{min-width:0;min-height:38px;padding:7px 3px!important;font-size:clamp(8px,1.35vw,10px)!important}
+#settings #resetWarning{font-size:clamp(16px,2.2vw,20px)!important;line-height:1.15;max-width:35ch}
+#settings .actions:not(.lang-actions){max-width:320px;grid-template-columns:1fr}
+#skins.overlay{align-items:stretch;justify-content:center}
 #skins>.panel{
-  box-sizing:border-box;
-  width:min(100%,520px);
-  height:calc(100% - 12px);
-  max-height:calc(100% - 12px);
-  min-height:0;
-  display:flex;
-  flex-direction:column;
-  gap:5px;
-  overflow:hidden;
+  width:min(96%,560px);height:calc(100% - 14px);max-height:calc(100% - 14px);
+  min-height:0;align-items:stretch;justify-content:flex-start;gap:5px;
+  overflow:hidden!important;padding:clamp(8px,1.6vw,14px)!important;
 }
 #skins>.panel>h2,#skins>.panel>p,#skins>.panel>.actions{flex:0 0 auto}
+#skins>.panel>h2{font-size:clamp(12px,2.4vh,17px)!important}
+#skins>.panel>p{font-size:clamp(16px,2.4vh,21px)!important;margin:1px 0 3px!important}
 #skins>.panel>.skin-grid{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  grid-auto-rows:minmax(108px,auto);
-  grid-template-rows:none;
-  align-content:start;
-  flex:1 1 0;
-  height:0;
-  min-height:0;
-  max-height:none;
-  overflow-y:auto;
-  overflow-x:hidden;
-  overscroll-behavior:contain;
-  -webkit-overflow-scrolling:touch;
-  scrollbar-width:thin;
+  display:grid;flex:1 1 0;height:0;min-height:0;max-height:none;width:100%;
+  grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:none;
+  grid-auto-rows:minmax(108px,auto);align-content:start;gap:8px;padding:4px;
+  overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;scrollbar-width:thin;
+  scrollbar-color:#d58b43 #fff2b8;
 }
-#skins .skin{min-width:0;min-height:0}
-#skins .skin .bird{flex:0 0 auto}
-#skins .skin b{overflow-wrap:anywhere}
-#skins .skin button{flex:0 0 auto}
+#skins .skin{
+  min-width:0;min-height:0;overflow:hidden;padding:6px 4px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  background:#fff8d8;border:3px solid #302b45;border-radius:0;box-shadow:3px 3px 0 #302b45;
+}
+#skins .skin.selected{border-color:#e87532;background:#ffe59a;box-shadow:3px 3px 0 #e87532}
+#skins .skin .bird{width:100%;height:48px;min-height:40px;margin:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#e7f7e9,#fff4c9);border:2px solid #302b45;box-shadow:inset 2px 2px #fff}
+#skins .skin-sprite{display:block;width:min(100%,64px);height:44px;image-rendering:pixelated;filter:drop-shadow(2px 2px 0 #302b45)}
+#skins .skin b{font-size:clamp(7px,1.2vh,10px);line-height:1.3;min-height:0;overflow-wrap:anywhere;text-align:center}
+#skins .skin small{font-family:'VT323',monospace;font-size:17px;line-height:1.05;min-height:0;text-align:center}
+#skins .skin button{flex:0 0 auto;min-height:28px;padding:5px 4px;font-size:clamp(7px,1.1vh,10px)!important;line-height:1.2}
+#skins .actions{flex:0 0 auto;max-width:260px;grid-template-columns:1fr;margin-top:2px!important}
+#skins #closeSkins{min-height:32px}
 @media(max-width:600px){
-  #skins>.panel{width:100%;height:calc(100% - 8px);max-height:calc(100% - 8px);padding:7px;gap:3px}
-  #skins>.panel>.skin-grid{grid-auto-rows:minmax(100px,auto);gap:7px;padding:4px}
+  body{padding:6px}
+  .topbar{margin-bottom:7px}
+  .top-actions{gap:5px}
+  .top-actions button{font-size:8px!important;padding:6px 7px;min-height:32px}
+  .top-actions .pill{padding:7px 8px;font-size:8px}
+  .stage{width:min(100%,calc((100dvh - 92px)*1.77778))}
+  #menu .panel{width:96%;padding:10px!important;gap:6px}
+  #menu .actions{grid-template-columns:1fr;max-width:300px;gap:6px}
+  #menu .actions button{min-height:36px}
+  #menu p{font-size:18px!important}
+  #skins>.panel{width:98%;height:calc(100% - 10px);max-height:calc(100% - 10px);padding:7px!important;gap:4px}
+  #skins>.panel>.skin-grid{grid-auto-rows:minmax(102px,auto);gap:6px;padding:4px}
+  #skins .skin .bird{height:42px;min-height:36px}
+  #skins .skin button{min-height:25px;padding:4px 2px}
 }
-@media(max-height:520px) and (orientation:landscape){
-  #skins>.panel{height:calc(100% - 6px);max-height:calc(100% - 6px);padding:4px;gap:2px}
-  #skins>.panel>.skin-grid{grid-auto-rows:minmax(88px,auto)}
+@media(max-width:380px){
+  #skins>.panel>.skin-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(106px,auto)}
+  #menu .map-picker{grid-template-columns:34px minmax(0,1fr) 34px;gap:5px}
+  #menu .actions button{font-size:8px!important;padding:6px 3px}
 }
-
+@media(max-height:560px) and (orientation:landscape){
+  body{padding:3px}
+  .topbar{margin:0 0 3px;min-height:25px}
+  .stage{width:min(100%,calc((100dvh - 45px)*1.77778))}
+  .overlay{padding:3px!important}
+  .overlay>.panel{gap:2px;padding:5px 9px!important}
+  .overlay>.panel:before{height:4px;flex-basis:4px;margin-bottom:1px!important}
+  .overlay h1{font-size:13px!important}
+  .overlay h2{font-size:10px!important}
+  .overlay p{font-size:14px!important;margin:1px 0 2px!important}
+  .overlay .actions{gap:4px;margin-top:2px!important}
+  .overlay .actions button{min-height:26px;padding:4px;font-size:8px!important}
+  #menu .mascot{font-size:17px!important}
+  #menu .actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin:0!important}
+  #menu .actions button{min-height:27px;padding:4px;font-size:8px!important}
+  #menu .hint{font-size:12px!important}
+  #skins>.panel{height:calc(100% - 6px);max-height:calc(100% - 6px);padding:4px!important;gap:2px}
+  #skins>.panel>.skin-grid{grid-auto-rows:minmax(88px,auto);gap:4px}
+  #skins .skin{padding:3px}
+  #skins .skin .bird{height:30px;min-height:28px}
+  #skins .skin small{font-size:13px}
+  #skins .skin button{min-height:20px;padding:2px;font-size:8px!important}
+  #skins #closeSkins{min-height:22px}
+  #settings .lang-actions button{min-height:28px}
+  .footer{display:none}
+}
 </style></head>
 <body><main class="shell">
 <div class="topbar"><div class="brand">FLAPPY CHICKEN</div><div class="top-actions"><div class="pill"><span class="coin-label">COINS</span> <b id="wallet">0</b></div><button class="secondary" id="fullscreen" type="button">FULLSCREEN</button><button class="secondary" id="settingsOpen" type="button">SETTINGS</button></div></div>
@@ -644,13 +731,13 @@ const W=700,H=394,maps=[{id:'day',name:'PIXEL-WIESE',sky:'#72c5d0',ground:'#83c8
 {id:'flamingo',name:'Flamingo',mark:'FLA',cost:90},{id:'peacock',name:'Pfau',mark:'PEA',cost:110},{id:'phoenix',name:'Phönix',mark:'PHX',cost:140},
 {id:'toucan',name:'Tukan',mark:'TUK',cost:160},{id:'robin',name:'Rotkehlchen',mark:'ROB',cost:175},{id:'crow',name:'Rabe',mark:'RAB',cost:190},{id:'bee',name:'Bienen-Huhn',mark:'BEE',cost:210},{id:'bat',name:'Fledermaus',mark:'BAT',cost:230},{id:'robot',name:'Roboter-Huhn',mark:'BOT',cost:255},{id:'ghost',name:'Geisterküken',mark:'GHO',cost:280},{id:'dragon',name:'Drachenhuhn',mark:'DRG',cost:310},{id:'astronaut',name:'Astronaut',mark:'AST',cost:350}
 ];
-let saved={};try{saved=JSON.parse(localStorage.getItem('flappyChickenSave')||'{}')}catch{}
+let saved={};try{const raw=JSON.parse(localStorage.getItem('flappyChickenSave')||'{}');if(raw&&typeof raw==='object'&&!Array.isArray(raw))saved=raw}catch{}
 let language=['de','en','fr'].includes(saved.language)?saved.language:'de';
 const flightModes=[{id:'normal',name:'NORMAL',desc:'Classic Flappy Chicken',speed:1,gap:1,gravity:1,spawnEvery:128,minTop:55,maxTop:205},{id:'tiny',name:'TINY GAPS',desc:'Small openings and quicker pipes',speed:1.16,gap:.70,gravity:1.08,spawnEvery:120,minTop:42,maxTop:225},{id:'speed',name:'SPEED RUSH',desc:'Very fast pipes and stronger gravity',speed:1.72,gap:.82,gravity:1.22,spawnEvery:112,minTop:38,maxTop:230},{id:'precision',name:'PRECISION',desc:'Tight gaps with less predictable heights',speed:1.28,gap:.68,gravity:1.12,spawnEvery:116,minTop:32,maxTop:240},{id:'nightmare',name:'NIGHTMARE',desc:'Fastest pipes, tiny gaps, heavy gravity',speed:1.62,gap:.62,gravity:1.30,spawnEvery:104,minTop:30,maxTop:245}];
 let selectedMode=flightModes.some(m=>m.id===saved.mode)?saved.mode:'normal';
-let wallet=Number.isFinite(Number(saved.wallet))?Math.max(0,Math.floor(Number(saved.wallet))):0,best=Number.isFinite(Number(saved.best))?Math.max(0,Math.floor(Number(saved.best))):0,unlocked=Array.isArray(saved.unlocked)?saved.unlocked.filter(id=>skins.some(s=>s.id===id)):['chicken'],selected=skins.some(s=>s.id===saved.selected)?saved.selected:'chicken',mapIndex=Math.max(0,maps.findIndex(m=>m.id===saved.map));
+let wallet=Number.isFinite(Number(saved.wallet))?Math.max(0,Math.floor(Number(saved.wallet))):0,best=Number.isFinite(Number(saved.best))?Math.max(0,Math.floor(Number(saved.best))):0,unlocked=Array.isArray(saved.unlocked)?[...new Set(saved.unlocked.filter(id=>skins.some(s=>s.id===id)))]:['chicken'],selected=skins.some(s=>s.id===saved.selected)?saved.selected:'chicken',mapIndex=Math.max(0,maps.findIndex(m=>m.id===saved.map));
 if(!unlocked.includes('chicken'))unlocked.unshift('chicken');
-const persist=()=>{const activeSkin=skins.find(s=>s.id===selected)||skins[0];selected=activeSkin.id;localStorage.setItem('flappyChickenSave',JSON.stringify({wallet,best,unlocked,selected,map:maps[mapIndex].id,language,mode:selectedMode}));$('wallet').textContent=wallet;$('bestMenu').textContent=best;$('menuBird').textContent=activeSkin.mark};
+const persist=()=>{const activeSkin=skins.find(s=>s.id===selected)||skins[0];selected=activeSkin.id;try{localStorage.setItem('flappyChickenSave',JSON.stringify({wallet,best,unlocked,selected,map:maps[mapIndex].id,language,mode:selectedMode}))}catch{}$('wallet').textContent=wallet;$('bestMenu').textContent=best;$('menuBird').textContent=activeSkin.mark};
 let state='menu',bird={x:112,y:190,vy:0,rot:0},pipes=[],coins=[],items=[],particles=[],score=0,runCoins=0,frame=0,speed=3.1,gap=118,power={},last=0,deathTimer=0,frozenBackgroundTime=null,lastPipeCenter=null;
 const rand=(a,b)=>Math.random()*(b-a)+a;
 function drawBg(t){
@@ -704,7 +791,7 @@ function pipe(p){
  const m=maps[mapIndex],x=Math.round(p.x),w=62;
  const palettes={day:['#287b35','#91df54','#174b2b','#d5ff91'],night:['#285c91','#6fe4e7','#182e5d','#b1ffff'],sunset:['#a34e43','#f2a06b','#5c303e','#ffd19b'],ice:['#287b9b','#9cecf1','#174d70','#e0ffff'],space:['#55517f','#b4a2df','#282b52','#e4d7ff']};
  const c=palettes[m.id]||palettes.day;
- const body=(y,h)=>{if(h<=0)return;ctx.save();ctx.fillStyle=c[0];ctx.fillRect(x,y,w,h);ctx.fillStyle=c[1];ctx.fillRect(x+5,y,8,h);ctx.fillStyle=c[2];ctx.fillRect(x+w-9,y,6,h);ctx.fillStyle=c[3];ctx.globalAlpha=.72;ctx.fillRect(x+17,y,3,h);ctx.globalAlpha=1;ctx.strokeStyle='#172c35';ctx.lineWidth=3;ctx.strokeRect(x+1.5,y+1.5,w-3,Math.max(0,h-3));ctx.fillStyle=c[2];for(let yy=y+13;yy<y+h-5;yy+=24){ctx.fillRect(x+25,yy,5,3);ctx.fillRect(x+35,yy,5,3)}ctx.restore()};
+ const body=(y,h)=>{if(h<=0)return;ctx.save();ctx.fillStyle=c[0];ctx.fillRect(x,y,w,h);ctx.fillStyle=c[1];ctx.fillRect(x+5,y,8,h);ctx.fillStyle=c[2];ctx.fillRect(x+w-9,y,6,h);ctx.fillStyle=c[3];ctx.globalAlpha=.72;ctx.fillRect(x+17,y,3,h);ctx.globalAlpha=1;ctx.strokeStyle='#172c35';ctx.lineWidth=3;ctx.strokeRect(x+1.5,y+1.5,w-3,Math.max(0,h-3));ctx.fillStyle=c[2];for(let yy=y+13;yy<y+h-5;yy+=24){ctx.fillRect(x+25,yy,5,3);ctx.fillRect(x+35,yy,5,3)}ctx.fillStyle=c[1];for(let yy=y+30;yy<y+h-8;yy+=48){ctx.fillRect(x+16,yy,30,3);ctx.fillRect(x+19,yy+4,3,3)}ctx.fillStyle=c[3];ctx.globalAlpha=.5;ctx.fillRect(x+12,y+5,3,Math.max(0,h-10));ctx.globalAlpha=1;ctx.restore()};
  const cap=(y)=>{ctx.save();ctx.fillStyle=c[2];ctx.fillRect(x-8,y+3,w+16,20);ctx.fillStyle=c[0];ctx.fillRect(x-7,y,w+14,18);ctx.fillStyle=c[1];ctx.fillRect(x-5,y+2,9,13);ctx.fillStyle=c[3];ctx.fillRect(x+9,y+3,w-20,4);ctx.fillStyle=c[2];ctx.fillRect(x+w+1,y+2,5,13);ctx.strokeStyle='#172c35';ctx.lineWidth=3;ctx.strokeRect(x-7,y,w+14,18);ctx.restore()};
  body(0,p.top-20);body(p.bottom+20,H-p.bottom-49);cap(p.top-21);cap(p.bottom);
 }
@@ -715,7 +802,7 @@ const wingFrame=state==='playing'?Math.floor(frame/4)%3:state==='dying'||state==
 if(wingFrame===0){px(-19,-12,13,7,'#382b24');px(-17,-11,10,5,c[2]);px(-14,-10,5,3,c[1])}
 else if(wingFrame===1){px(-20,-3,13,9,'#382b24');px(-18,-2,10,6,c[2]);px(-15,0,5,3,c[1])}
 else{px(-19,3,13,8,'#382b24');px(-17,4,10,5,c[2]);px(-14,5,5,2,c[1])}
-px(-7,-15,12,6,c[0]);
+px(-7,-15,12,6,c[0]);px(-9,-5,4,3,c[1]);px(-3,-2,4,3,c[1]);px(3,1,4,3,c[1]);px(-14,-7,3,3,'#ffffff');
 if(state==='dying'||state==='lying'||state==='over'){
  px(7,-8,2,2,'#fff');px(9,-6,2,2,'#fff');px(11,-4,2,2,'#fff');px(13,-2,2,2,'#fff');px(13,-8,2,2,'#fff');px(11,-6,2,2,'#fff');px(9,-4,2,2,'#fff');px(7,-2,2,2,'#fff');
 }else{px(7,-7,7,7,'#fff');px(11,-5,3,4,'#252525')}
@@ -795,7 +882,7 @@ en:{play:'> START FLYING',skins:'BIRD SKINS',settings:'SETTINGS',back:'BACK',lan
 fr:{play:'> DÉCOLLER',skins:'SKINS D’OISEAUX',settings:'PARAMÈTRES',back:'RETOUR',language:'LANGUE',reset:'EFFACER LES DONNÉES',warning:'ATTENTION : SCORES, PIÈCES ET DÉBLOCAGES SERONT DÉFINITIVEMENT SUPPRIMÉS.'}
 };
 function applyLanguage(){const t=translations[language];document.documentElement.lang=language;$('play').textContent=t.play;$('openSkins').textContent=t.skins;$('settingsMenuOpen').textContent=t.settings;$('settingsOpen').textContent=t.settings;$('settingsTitle').textContent=t.settings;$('languageLabel').textContent=t.language;$('resetData').textContent=t.reset;$('resetWarning').textContent=t.warning;$('settingsBack').textContent=t.back;$('closeSkins').textContent=t.back}
-function resetAllData(){const ok=confirm(language==='fr'?'Effacer définitivement toutes les données ?':language==='en'?'Permanently erase all game data?':'Alle gespeicherten Spieldaten dauerhaft löschen?');if(!ok)return;localStorage.removeItem('flappyChickenSave');wallet=0;best=0;unlocked=['chicken'];selected='chicken';mapIndex=0;language='de';state='menu';persist();applyLanguage();$('settings').classList.add('hidden');$('menu').classList.remove('hidden');$('hud').classList.add('hidden')}
+function resetAllData(){const ok=confirm(language==='fr'?'Effacer définitivement toutes les données ?':language==='en'?'Permanently erase all game data?':'Alle gespeicherten Spieldaten dauerhaft löschen?');if(!ok)return;try{localStorage.removeItem('flappyChickenSave')}catch{}wallet=0;best=0;unlocked=['chicken'];selected='chicken';mapIndex=0;selectedMode='normal';language='de';state='menu';frozenBackgroundTime=null;lastPipeCenter=null;['modePicker','gameover','skins','settings'].forEach(id=>$(id).classList.add('hidden'));$('hud').classList.add('hidden');$('menu').classList.remove('hidden');persist();applyLanguage();$('modeOpen').textContent='MODE: NORMAL · CHANGE'}
 
 function showSkins(){stateBeforeSkins=state;$('menu').classList.add('hidden');$('gameover').classList.add('hidden');$('skins').classList.remove('hidden');drawSkins()}
 let stateBeforeSkins='menu';
@@ -803,7 +890,27 @@ function drawSkins(){
  $('skinGrid').innerHTML='';
  const palettes={chicken:['#ffd34e','#fff2c2','#f39a32'],duck:['#79d7ff','#f4ffff','#f39a32'],owl:['#a97850','#f4d8a4','#f2a33a'],parrot:['#22bd77','#ffdb4a','#e94c3e'],penguin:['#28394d','#f7f7f2','#f4a33a'],eagle:['#9b6845','#f4dfbb','#eaa02d'],flamingo:['#ff8eb6','#ffe0e9','#e85b80'],peacock:['#168d9b','#54d5c4','#e9bb48'],phoenix:['#ed6538','#ffca45','#ffe66b'],toucan:['#26283d','#fff2d6','#f3a52f'],robin:['#8c513b','#fff0d4','#d95a36'],crow:['#30394b','#aebbd0','#171d2b'],bee:['#f5c52e','#fff0a8','#28262b'],bat:['#51446e','#d7c6f5','#2a263c'],robot:['#9aa9bd','#e7f7ff','#38c6df'],ghost:['#d9f6f2','#ffffff','#83cfc9'],dragon:['#4baf62','#d8f28c','#e65d42'],astronaut:['#e8edf5','#ffffff','#4aa8db']};
  for(const s of skins){let own=unlocked.includes(s.id),col=palettes[s.id]||palettes.chicken,el=document.createElement('div');el.className='skin'+(selected===s.id?' selected':'');
- const preview='<svg class="skin-sprite" viewBox="0 0 64 48" aria-hidden="true" shape-rendering="crispEdges"><path d="M8 24h8V16h8V8h24v8h8v16h-8v8H20v-8h-8z" fill="#302b45"/><path d="M16 20h8V12h24v8h8v12h-8v8H24v-8h-8z" fill="'+col[0]+'"/><path d="M20 28h20v8H20z" fill="'+col[1]+'"/><path d="M8 24h8v8H8z" fill="'+col[2]+'"/><path d="M48 22h12v6H48z" fill="'+col[2]+'"/><path d="M42 17h7v7h-7z" fill="#fff"/><path d="M45 19h3v4h-3z" fill="#24202b"/><path d="M26 8h6v-5h6v5h6v5H26z" fill="'+col[2]+'"/></svg>';
+ const marks={
+ chicken:'<path d="M25 5h5V1h5v4h5v6H25z" fill="#e94d42"/><path d="M18 29h23v5H18z" fill="#fff2c2"/>',
+ duck:'<path d="M47 22h14v6H47z" fill="#f3a52f"/><path d="M20 29h20v5H20z" fill="#f4ffff"/>',
+ owl:'<path d="M15 14h12v12H15zM37 14h12v12H37z" fill="#fff"/><path d="M19 18h5v6h-5zM41 18h5v6h-5z" fill="#302b45"/>',
+ parrot:'<path d="M12 19h8v18h-8z" fill="#e94c3e"/><path d="M20 29h22v6H20z" fill="#ffdb4a"/>',
+ penguin:'<path d="M22 18h20v18H22z" fill="#f7f7f2"/><path d="M29 36h7v4h-7z" fill="#f4a33a"/>',
+ eagle:'<path d="M13 18h9v17h-9zM42 18h9v17h-9z" fill="#f4dfbb"/><path d="M47 24h12v5H47z" fill="#eaa02d"/>',
+ flamingo:'<path d="M43 20h5v17h-5zM43 35h13v4H43z" fill="#e85b80"/><path d="M17 28h25v6H17z" fill="#ffe0e9"/>',
+ peacock:'<path d="M9 10h8v8H9zM3 20h8v8H3zM10 31h8v8h-8z" fill="#e9bb48"/><path d="M21 28h21v6H21z" fill="#54d5c4"/>',
+ phoenix:'<path d="M12 8h7v8h-7zM5 19h8v8H5zM12 30h7v8h-7z" fill="#ffe66b"/><path d="M20 28h22v6H20z" fill="#ffca45"/>',
+ toucan:'<path d="M43 21h19v9H43z" fill="#f3a52f"/><path d="M53 26h8v4h-8z" fill="#e94d42"/>',
+ robin:'<path d="M19 25h25v13H19z" fill="#d95a36"/><path d="M42 19h12v5H42z" fill="#fff0d4"/>',
+ crow:'<path d="M17 10h30v4H17zM19 28h24v7H19z" fill="#aebbd0"/><path d="M49 22h11v4H49z" fill="#171d2b"/>',
+ bee:'<path d="M18 19h5v18h-5zM30 17h5v22h-5zM41 19h5v18h-5z" fill="#28262b"/><path d="M25 4h5v9h-5zM37 4h5v9h-5z" fill="#fff"/>',
+ bat:'<path d="M17 18h-9v-9h-6v22h15zM47 18h9v-9h6v22H47z" fill="#51446e"/><path d="M25 28h15v6H25z" fill="#d7c6f5"/>',
+ robot:'<path d="M18 13h29v23H18z" fill="#e7f7ff"/><path d="M24 20h6v6h-6zM37 20h6v6h-6z" fill="#38c6df"/><path d="M30 4h5v8h-5z" fill="#38c6df"/>',
+ ghost:'<path d="M17 31h7v8h-7zM29 31h7v8h-7zM41 31h7v8h-7z" fill="#fff"/><path d="M22 28h21v6H22z" fill="#fff"/>',
+ dragon:'<path d="M20 6h6v12h-6zM32 2h6v14h-6zM44 7h6v11h-6z" fill="#e65d42"/><path d="M20 29h23v6H20z" fill="#d8f28c"/>',
+ astronaut:'<path d="M15 10h34v29H15z" fill="#fff"/><path d="M21 17h22v14H21z" fill="#4aa8db"/><path d="M27 4h10v6H27z" fill="#e8edf5"/>'
+ };
+ const preview='<svg class="skin-sprite" viewBox="0 0 64 48" aria-hidden="true" shape-rendering="crispEdges"><path d="M8 24h8V16h8V8h24v8h8v16h-8v8H20v-8h-8z" fill="#302b45"/><path d="M16 20h8V12h24v8h8v12h-8v8H24v-8h-8z" fill="'+col[0]+'"/><path d="M20 28h20v8H20z" fill="'+col[1]+'"/><path d="M8 24h8v8H8z" fill="'+col[2]+'"/><path d="M48 22h12v6H48z" fill="'+col[2]+'"/><path d="M42 17h7v7h-7z" fill="#fff"/><path d="M45 19h3v4h-3z" fill="#24202b"/><path d="M26 8h6v-5h6v5h6v5H26z" fill="'+col[2]+'"/>'+(marks[s.id]||'')+'</svg>';
  el.innerHTML='<div class="bird">'+preview+'</div><b>'+s.name+'</b><small>'+(own?(selected===s.id?'AUSGEWÄHLT':'FREIGESCHALTET'):'◆ '+s.cost+' COINS')+'</small><button '+(!own&&wallet<s.cost?'disabled':'')+'>'+(own?'AUSWÄHLEN':'KAUFEN')+'</button>';
  el.querySelector('button').onclick=()=>{if(!own){if(wallet<s.cost)return;wallet-=s.cost;unlocked.push(s.id)}selected=s.id;persist();drawSkins()};$('skinGrid').appendChild(el)
  }
