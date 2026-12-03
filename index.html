@@ -430,14 +430,35 @@ body{min-height:100dvh;align-items:center;padding:clamp(6px,1.5vw,16px)}
  .footer{display:none}
 }
 
+
+/* Settings and Mario-style level builder */
+.top-actions{flex-wrap:wrap}
+.lang-actions{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))}
+.lang-actions button{min-width:0;padding:8px 4px!important}
+#settings .panel,#levelEditor .panel{width:min(94%,500px)}
+#settings .actions,#levelEditor .actions{max-width:330px}
+#resetData{background:#f08b68;color:#302b45}
+.editor-panel{gap:clamp(4px,.9vh,9px)!important}
+.level-grid{width:100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:4px}
+.level-tile{min-width:0;aspect-ratio:1.15;background:#b9e8ef;border:3px solid #302b45;box-shadow:3px 3px #302b45;color:#302b45;font:10px 'Silkscreen',monospace!important;padding:4px!important;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px}
+.level-tile .pipe-preview{width:15px;height:29px;background:linear-gradient(90deg,#287b35 0 25%,#91df54 25% 60%,#174b2b 60%);border:2px solid #302b45;position:relative}
+.level-tile .pipe-preview:before{content:"";position:absolute;left:-5px;right:-5px;top:10px;height:7px;background:#91df54;border:2px solid #302b45}
+.level-tile[data-height="0"] .pipe-preview{transform:translateY(-7px)}
+.level-tile[data-height="1"] .pipe-preview{transform:translateY(-4px)}
+.level-tile[data-height="3"] .pipe-preview{transform:translateY(4px)}
+.level-tile[data-height="4"] .pipe-preview{transform:translateY(7px)}
+.level-tile small{font:12px 'VT323',monospace}
+@media(max-height:520px) and (orientation:landscape){.level-grid{gap:3px;padding:2px}.level-tile{aspect-ratio:1.4;padding:2px!important}.level-tile .pipe-preview{height:20px}}
 </style></head>
 <body><main class="shell">
-<div class="topbar"><div class="brand">FLAPPY CHICKEN</div><div class="top-actions"><div class="pill"><span class="coin-label">COINS</span> <b id="wallet">0</b></div><button class="secondary" id="fullscreen" type="button" aria-label="Vollbild umschalten">FULLSCREEN</button></div></div>
+<div class="topbar"><div class="brand">FLAPPY CHICKEN</div><div class="top-actions"><div class="pill"><span class="coin-label">COINS</span> <b id="wallet">0</b></div><button class="secondary" id="fullscreen" type="button">FULLSCREEN</button><button class="secondary" id="settingsOpen" type="button">SETTINGS</button></div></div>
 <div class="stage"><canvas id="game" width="700" height="394" aria-label="Flappy Chicken Spiel"></canvas>
 <div class="hud hidden" id="hud"><span>SCORE <b id="score">0</b></span><span><span class="coin-label">COINS</span> <b id="runCoins">0</b></span></div><div class="power" id="powerLabel"></div>
-<div class="overlay" id="menu"><div class="panel"><div class="mascot" id="menuBird">CHK</div><h1>FLAPPY<br>CHICKEN!</h1><p>Flieg durch die Röhren, sammle Münzen und werde zur Hühner-Legende!</p><div class="map-picker"><button class="secondary" id="mapPrev" type="button" aria-label="Vorherige Karte">&lt;&lt;</button><span class="pill" id="mapName">PIXEL-WIESE</span><button class="secondary" id="mapNext" type="button" aria-label="Nächste Karte">&gt;&gt;</button></div><div class="pill">BEST: <b id="bestMenu">0</b></div><div class="actions"><button class="wide" id="play">> LOSFLIEGEN</button><button class="secondary wide" id="openSkins">VOGEL-SKINS</button></div><p class="hint">TIPPE / KLICKE / LEERTASTE ZUM FLIEGEN</p></div></div>
+<div class="overlay" id="menu"><div class="panel"><div class="mascot" id="menuBird">CHK</div><h1>FLAPPY<br>CHICKEN!</h1><p>Flieg durch die Röhren, sammle Münzen und werde zur Hühner-Legende!</p><div class="map-picker"><button class="secondary" id="mapPrev" type="button" aria-label="Vorherige Karte">&lt;&lt;</button><span class="pill" id="mapName">PIXEL-WIESE</span><button class="secondary" id="mapNext" type="button" aria-label="Nächste Karte">&gt;&gt;</button></div><div class="pill">BEST: <b id="bestMenu">0</b></div><div class="actions"><button class="wide" id="play">> LOSFLIEGEN</button><button class="secondary wide" id="openSkins">VOGEL-SKINS</button><button class="secondary wide" id="levelOpen">LEVEL MAKER</button><button class="secondary wide" id="settingsMenuOpen">SETTINGS</button></div><p class="hint">TIPPE / KLICKE / LEERTASTE ZUM FLIEGEN</p></div></div>
 <div class="overlay hidden" id="gameover"><div class="panel"><div class="mascot">× GAME OVER ×</div><h2>FLUG BEENDET!</h2><p>Dein Score: <b id="finalScore">0</b><br>Gesammelte Münzen: <span class="coin-label">COINS</span> <b id="finalCoins">0</b></p><div class="pill">BEST: <b id="bestEnd">0</b></div><div class="actions"><button class="wide" id="home">ZUM MENÜ</button><button class="secondary wide" id="retry">NOCHMAL</button><button class="secondary wide" id="endSkins">SKINS</button></div></div></div>
 <div class="overlay hidden" id="skins"><div class="panel"><h2>VOGEL-GARDE</h2><p class="hint">Wähle deinen Flug-Look!</p><div class="skin-grid" id="skinGrid"></div><div class="actions"><button class="secondary wide" id="closeSkins">ZURÜCK</button></div></div></div>
+<div class="overlay hidden" id="settings"><div class="panel"><h2 id="settingsTitle">SETTINGS</h2><p id="languageLabel">LANGUAGE / SPRACHE</p><div class="actions lang-actions"><button class="secondary" data-lang="de">DEUTSCH</button><button class="secondary" data-lang="en">ENGLISH</button><button class="secondary" data-lang="fr">FRANÇAIS</button></div><p class="hint" id="resetWarning">RESET DELETES ALL SAVED DATA PERMANENTLY.</p><div class="actions"><button id="resetData" class="wide">RESET DATA</button><button id="settingsBack" class="secondary wide">BACK</button></div></div></div>
+<div class="overlay hidden" id="levelEditor"><div class="panel editor-panel"><h2 id="editorTitle">LEVEL MAKER</h2><p class="hint" id="editorHelp">Tap a tile to change the pipe gap height.</p><div id="levelGrid" class="level-grid"></div><div class="pill" id="levelInfo">10 SECTIONS · 5 HEIGHTS</div><div class="actions"><button id="saveLevel" class="wide">SAVE LEVEL</button><button id="playLevel" class="wide">PLAY LEVEL</button><button id="editorBack" class="secondary wide">BACK</button></div></div></div>
 </div><div class="footer"><span>POWER-UPS: SHIELD / MAGNET / ZEITLUPE / 2X MÜNZEN</span><span>Sky Rush v1.0</span></div>
 </main>
 <script>
@@ -448,10 +469,10 @@ const W=700,H=394,maps=[{id:'day',name:'PIXEL-WIESE',sky:'#72c5d0',ground:'#83c8
 {id:'parrot',name:'Papagei',mark:'PAR',cost:45},{id:'penguin',name:'Pinguin',mark:'PNG',cost:60},{id:'eagle',name:'Adler',mark:'EGL',cost:75},
 {id:'flamingo',name:'Flamingo',mark:'FLA',cost:90},{id:'peacock',name:'Pfau',mark:'PEA',cost:110},{id:'phoenix',name:'Phönix',mark:'PHX',cost:140}
 ];
-let saved={};try{saved=JSON.parse(localStorage.getItem('flappyChickenSave')||'{}')}catch{}
+let saved={};try{saved=JSON.parse(localStorage.getItem('flappyChickenSave')||'{}')}catch{}\nlet language=['de','en','fr'].includes(saved.language)?saved.language:'de';let customLevel=Array.isArray(saved.customLevel)&&saved.customLevel.length===10?saved.customLevel.map(v=>Math.max(0,Math.min(4,Number(v)||0))):[1,3,0,2,4,1,3,2,0,4];let customMode=false;
 let wallet=Number.isFinite(Number(saved.wallet))?Math.max(0,Math.floor(Number(saved.wallet))):0,best=Number.isFinite(Number(saved.best))?Math.max(0,Math.floor(Number(saved.best))):0,unlocked=Array.isArray(saved.unlocked)?saved.unlocked.filter(id=>skins.some(s=>s.id===id)):['chicken'],selected=skins.some(s=>s.id===saved.selected)?saved.selected:'chicken',mapIndex=Math.max(0,maps.findIndex(m=>m.id===saved.map));
 if(!unlocked.includes('chicken'))unlocked.unshift('chicken');
-const persist=()=>{const activeSkin=skins.find(s=>s.id===selected)||skins[0];selected=activeSkin.id;localStorage.setItem('flappyChickenSave',JSON.stringify({wallet,best,unlocked,selected,map:maps[mapIndex].id}));$('wallet').textContent=wallet;$('bestMenu').textContent=best;$('menuBird').textContent=activeSkin.mark};
+const persist=()=>{const activeSkin=skins.find(s=>s.id===selected)||skins[0];selected=activeSkin.id;localStorage.setItem('flappyChickenSave',JSON.stringify({wallet,best,unlocked,selected,map:maps[mapIndex].id,language,customLevel}));$('wallet').textContent=wallet;$('bestMenu').textContent=best;$('menuBird').textContent=activeSkin.mark};
 let state='menu',bird={x:112,y:190,vy:0,rot:0},pipes=[],coins=[],items=[],particles=[],score=0,runCoins=0,frame=0,speed=3.1,gap=118,power={},last=0,deathTimer=0;
 const rand=(a,b)=>Math.random()*(b-a)+a;
 function drawBg(t){
@@ -549,7 +570,7 @@ function drawItem(i){
 }
 function render(t=0){ctx.imageSmoothingEnabled=false;drawBg(t);pipes.forEach(pipe);coins.forEach(drawCoin);items.forEach(drawItem);particles.forEach(p=>{ctx.globalAlpha=Math.max(0,p.life/20);ctx.fillStyle='#b9e8ff';ctx.fillRect(Math.round(p.x),Math.round(p.y),3,3)});ctx.globalAlpha=1;drawBird()}
 function reset(){score=0;runCoins=0;frame=0;deathTimer=0;speed=3.1;gap=126;pipes=[];coins=[];items=[];particles=[];power={};bird={x:112,y:190,vy:0,rot:0};$('score').textContent=0;$('runCoins').textContent=0;$('powerLabel').style.display='none'}
-function start(){reset();spawn(310,127);state='playing';$('menu').classList.add('hidden');$('gameover').classList.add('hidden');$('skins').classList.add('hidden');$('hud').classList.remove('hidden');flap()}
+function start(){customMode=false;reset();spawn(310,127);state='playing';$('menu').classList.add('hidden');$('gameover').classList.add('hidden');$('skins').classList.add('hidden');$('hud').classList.remove('hidden');flap()}
 function flap(){if(state!=='playing')return;bird.vy=-5.4;for(let i=0;i<4;i++)particles.push({x:bird.x-15,y:bird.y+rand(-8,8),vx:rand(-2,0),vy:rand(-1,1),life:20})}
 function spawn(x=W+20,fixedTop=null){let top=fixedTop===null?rand(55,205):fixedTop;pipes.push({x,top,bottom:top+gap,passed:false});let cy=top+gap/2;coins.push({x:x+105,y:cy+rand(-18,18),taken:false});if(Math.random()<.7){let types=['shield','magnet','slow','double'];items.push({x:x+175,y:rand(70,320),type:types[Math.floor(Math.random()*4)]})}}
 function activate(type){const duration={shield:360,magnet:600,slow:300,double:600};power[type]=Math.max(power[type]||0,duration[type]);updatePowerLabel();}function updatePowerLabel(){const labels={shield:'SCHUTZ',magnet:'MAGNET',slow:'ZEITLUPE',double:'2X MÜNZEN'};const active=Object.keys(power).filter(k=>power[k]>0);$('powerLabel').textContent=active.map(k=>labels[k]+' '+Math.ceil(power[k]/60)+'s').join('  |  ');$('powerLabel').style.display=active.length?'block':'none'}
@@ -561,7 +582,7 @@ function update(dt){
 if(state==='lying'){deathTimer+=dt*16;if(deathTimer>=2000)showGameOver();return}
 if(state==='dying'){deathTimer+=dt;bird.vy+=.34*dt;bird.y+=bird.vy*dt;bird.rot=Math.min(1.5708,bird.rot+.075*dt);if(bird.y>=350||deathTimer>95){bird.y=350;finishDeath()}return}
 if(state!=='playing')return;frame++;let slow=power.slow?0.55:1;let v=speed*slow;bird.vy+=.24*slow;bird.y+=bird.vy*slow;bird.rot=Math.min(.9,Math.max(-.55,bird.vy*.09));
-if(frame%128===0)spawn();pipes.forEach(p=>{p.x-=v;if(!p.passed&&p.x+62<bird.x){p.passed=true;score++;$('score').textContent=score;
+if(!customMode&&frame%128===0)spawn();pipes.forEach(p=>{p.x-=v;if(!p.passed&&p.x+62<bird.x){p.passed=true;score++;$('score').textContent=score;
  // Gradually raise the challenge, with safe hard limits.
  speed=Math.min(4.8,3.1+score*.035);
  gap=Math.max(112,126-score*.22);
@@ -575,7 +596,21 @@ let hit=bird.y>346||bird.y<0;for(const p of pipes){if(bird.x+17>p.x&&bird.x-17<p
 if(hit){if(power.shield){power.shield=0;bird.y=190;bird.x=112;bird.vy=-4; pipes=pipes.filter(p=>p.x>bird.x+24)}else end()}
 }
 function loop(t){let dt=Math.min(32,t-last||16);last=t;if(state==='playing'||state==='dying'||state==='lying')update(dt/16);render(t);requestAnimationFrame(loop)}
-function showSkins(){stateBeforeSkins=state;$('menu').classList.add('hidden');$('gameover').classList.add('hidden');$('skins').classList.remove('hidden');drawSkins()}
+
+function openSettings(){['menu','skins','gameover','levelEditor'].forEach(id=>$(id).classList.add('hidden'));$('settings').classList.remove('hidden')}
+function closeSettings(){ $('settings').classList.add('hidden'); if(state==='over')$('gameover').classList.remove('hidden');else $('menu').classList.remove('hidden')}
+const translations={
+de:{play:'> LOSFLIEGEN',skins:'VOGEL-SKINS',level:'LEVEL MAKER',settings:'EINSTELLUNGEN',back:'ZURÜCK',language:'SPRACHE',reset:'DATEN LÖSCHEN',warning:'ACHTUNG: ALLE SPIELSTÄNDE, MÜNZEN UND FREISCHALTUNGEN WERDEN DAUERHAFT GELÖSCHT.',editor:'LEVEL MAKER',help:'Tippe ein Feld an, um die Höhe der Röhren-Lücke zu ändern.',save:'LEVEL SPEICHERN',launch:'LEVEL SPIELEN',sections:'10 ABSCHNITTE · 5 HÖHEN'},
+en:{play:'> START FLYING',skins:'BIRD SKINS',level:'LEVEL MAKER',settings:'SETTINGS',back:'BACK',language:'LANGUAGE',reset:'RESET DATA',warning:'WARNING: ALL SCORES, COINS AND UNLOCKS WILL BE PERMANENTLY DELETED.',editor:'LEVEL MAKER',help:'Tap a tile to change the pipe-gap height.',save:'SAVE LEVEL',launch:'PLAY LEVEL',sections:'10 SECTIONS · 5 HEIGHTS'},
+fr:{play:'> DÉCOLLER',skins:'SKINS D’OISEAUX',level:'ÉDITEUR DE NIVEAU',settings:'PARAMÈTRES',back:'RETOUR',language:'LANGUE',reset:'EFFACER LES DONNÉES',warning:'ATTENTION : SCORES, PIÈCES ET DÉBLOCAGES SERONT DÉFINITIVEMENT SUPPRIMÉS.',editor:'ÉDITEUR DE NIVEAU',help:'Touchez une case pour changer la hauteur du passage.',save:'ENREGISTRER',launch:'JOUER CE NIVEAU',sections:'10 SECTIONS · 5 HAUTEURS'}
+};
+function applyLanguage(){const t=translations[language];document.documentElement.lang=language;$('play').textContent=t.play;$('openSkins').textContent=t.skins;$('levelOpen').textContent=t.level;$('settingsMenuOpen').textContent=t.settings;$('settingsOpen').textContent=t.settings;$('settingsTitle').textContent=t.settings;$('languageLabel').textContent=t.language;$('resetData').textContent=t.reset;$('resetWarning').textContent=t.warning;$('settingsBack').textContent=t.back;$('editorTitle').textContent=t.editor;$('editorHelp').textContent=t.help;$('saveLevel').textContent=t.save;$('playLevel').textContent=t.launch;$('editorBack').textContent=t.back;$('levelInfo').textContent=t.sections;$('closeSkins').textContent=t.back}
+function renderLevelGrid(){const grid=$('levelGrid');grid.innerHTML='';customLevel.forEach((h,i)=>{const b=document.createElement('button');b.type='button';b.className='level-tile';b.dataset.height=h;b.innerHTML='<span class="pipe-preview"></span><small>'+(i+1)+' · H'+(h+1)+'</small>';b.title='Section '+(i+1)+', height '+(h+1);b.onclick=()=>{customLevel[i]=(customLevel[i]+1)%5;renderLevelGrid()};grid.appendChild(b)})}
+function openLevelEditor(){['menu','skins','gameover','settings'].forEach(id=>$(id).classList.add('hidden'));$('levelEditor').classList.remove('hidden');renderLevelGrid()}
+function saveCustomLevel(){persist();$('levelInfo').textContent=language==='fr'?'NIVEAU ENREGISTRÉ':language==='en'?'LEVEL SAVED':'LEVEL GESPEICHERT'}
+function playCustomLevel(){customMode=true;reset();state='playing';$('menu').classList.add('hidden');$('gameover').classList.add('hidden');$('skins').classList.add('hidden');$('settings').classList.add('hidden');$('levelEditor').classList.add('hidden');$('hud').classList.remove('hidden');customLevel.forEach((h,i)=>spawn(310+i*220,[75,105,135,165,195][h]));}
+function resetAllData(){const ok=confirm(language==='fr'?'Effacer définitivement toutes les données ?':language==='en'?'Permanently erase all game data?':'Alle gespeicherten Spieldaten dauerhaft löschen?');if(!ok)return;localStorage.removeItem('flappyChickenSave');wallet=0;best=0;unlocked=['chicken'];selected='chicken';mapIndex=0;language='de';customLevel=[1,3,0,2,4,1,3,2,0,4];customMode=false;state='menu';persist();applyLanguage();renderLevelGrid();$('settings').classList.add('hidden');$('menu').classList.remove('hidden');$('hud').classList.add('hidden')}
+\nfunction showSkins(){stateBeforeSkins=state;$('menu').classList.add('hidden');$('gameover').classList.add('hidden');$('skins').classList.remove('hidden');drawSkins()}
 let stateBeforeSkins='menu';
 function drawSkins(){
  $('skinGrid').innerHTML='';
@@ -586,7 +621,7 @@ function drawSkins(){
  el.querySelector('button').onclick=()=>{if(!own){if(wallet<s.cost)return;wallet-=s.cost;unlocked.push(s.id)}selected=s.id;persist();drawSkins()};$('skinGrid').appendChild(el)
  }
 }
-$('play').onclick=start;$('retry').onclick=start;$('openSkins').onclick=showSkins;$('endSkins').onclick=showSkins;$('closeSkins').onclick=()=>{$('skins').classList.add('hidden');if(stateBeforeSkins==='over')$('gameover').classList.remove('hidden');else $('menu').classList.remove('hidden');persist()};
+$('play').onclick=start;$('retry').onclick=start;\n$('settingsOpen').onclick=openSettings;$('settingsMenuOpen').onclick=openSettings;$('settingsBack').onclick=closeSettings;$('resetData').onclick=resetAllData;document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{language=b.dataset.lang;persist();applyLanguage()});$('levelOpen').onclick=openLevelEditor;$('editorBack').onclick=()=>{$('levelEditor').classList.add('hidden');$('menu').classList.remove('hidden')};$('saveLevel').onclick=saveCustomLevel;$('playLevel').onclick=playCustomLevel;$('openSkins').onclick=showSkins;$('endSkins').onclick=showSkins;$('closeSkins').onclick=()=>{$('skins').classList.add('hidden');if(stateBeforeSkins==='over')$('gameover').classList.remove('hidden');else $('menu').classList.remove('hidden');persist()};
 $('home').onclick=()=>{state='menu';$('gameover').classList.add('hidden');$('menu').classList.remove('hidden');$('hud').classList.add('hidden');persist()};
 canvas.addEventListener('pointerdown',e=>{e.preventDefault();if(state==='playing')flap()});
 window.addEventListener('keydown',e=>{if(['Space','ArrowUp','KeyW'].includes(e.code)){e.preventDefault();if(state==='playing')flap();else if(state==='menu')start()}});
@@ -596,6 +631,6 @@ function updateFullscreenLabel(){fsButton.textContent=document.fullscreenElement
 fsButton.addEventListener('click',toggleFullscreen);document.addEventListener('fullscreenchange',updateFullscreenLabel);
 window.addEventListener('resize',()=>{const dpr=Math.min(window.devicePixelRatio||1,2);canvas.style.width='100%';canvas.style.height='100%';});
 $('mapName').textContent=maps[mapIndex].name;$('mapPrev').onclick=()=>{mapIndex=(mapIndex+maps.length-1)%maps.length;$('mapName').textContent=maps[mapIndex].name;persist();render()};$('mapNext').onclick=()=>{mapIndex=(mapIndex+1)%maps.length;$('mapName').textContent=maps[mapIndex].name;persist();render()};$('mapName').textContent=maps[mapIndex].name;
-persist();render();requestAnimationFrame(loop);
+applyLanguage();renderLevelGrid();persist();render();requestAnimationFrame(loop);
 })();
 </script></body></html>
