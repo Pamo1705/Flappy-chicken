@@ -197,7 +197,8 @@ button{
 }
 button:hover:not(:disabled){filter:brightness(1.07);transform:translate(-1px,-1px);box-shadow:5px 5px 0 #302b45}
 button:active:not(:disabled){transform:translate(3px,3px);box-shadow:1px 1px 0 #302b45}
-button:focus-visible{outline:3px dashed #e87532;outline-offset:4px}button.secondary{background:#d6f1dc;color:#302b45;box-shadow:4px 4px 0 #302b45}
+button:focus-visible{outline:3px dashed #e87532;outline-offset:4px}
+button.secondary{background:#d6f1dc;color:#302b45;box-shadow:4px 4px 0 #302b45}
 .actions{gap:10px}
 #play{background:linear-gradient(180deg,#ffe66a,#ffbd36);color:#392d36}
 #openSkins,#retry,#endSkins,#home,#closeSkins{min-height:42px}
@@ -396,7 +397,8 @@ body{min-height:100dvh;align-items:center;padding:clamp(6px,1.5vw,16px)}
 .footer{margin-top:10px}
 @media(max-width:600px){
  body{padding:6px}
- .shell{width:100%;max-width:560px} .stage{width:min(100%,calc((100dvh - 92px)*1.77778))}
+ .shell{width:100%;max-width:560px}
+ .stage{width:min(100%,calc((100dvh - 92px)*1.77778))}
  .topbar{margin-bottom:7px}
  .overlay>.panel{width:96%;padding:8px!important;gap:3px}
  #menu .panel{width:94%}
@@ -595,7 +597,8 @@ body{min-height:100dvh;align-items:center;padding:clamp(6px,1.5vw,16px)}
  #menu .hint{font-size:13px}
 }
 </style></head>
-<body><main class="shell"><div class="topbar"><div class="brand">FLAPPY CHICKEN</div><div class="top-actions"><div class="pill"><span class="coin-label">COINS</span> <b id="wallet">0</b></div><button class="secondary" id="fullscreen" type="button">FULLSCREEN</button><button class="secondary" id="settingsOpen" type="button">SETTINGS</button></div></div>
+<body><main class="shell">
+<div class="topbar"><div class="brand">FLAPPY CHICKEN</div><div class="top-actions"><div class="pill"><span class="coin-label">COINS</span> <b id="wallet">0</b></div><button class="secondary" id="fullscreen" type="button">FULLSCREEN</button><button class="secondary" id="settingsOpen" type="button">SETTINGS</button></div></div>
 <div class="stage"><canvas id="game" width="700" height="394" aria-label="Flappy Chicken Spiel"></canvas>
 <div class="hud hidden" id="hud"><span>SCORE <b id="score">0</b></span><span><span class="coin-label">COINS</span> <b id="runCoins">0</b></span></div><div class="power" id="powerLabel"></div>
 <div class="overlay" id="menu"><div class="panel"><div class="mascot" id="menuBird">CHK</div><h1>FLAPPY<br>CHICKEN!</h1><p>Flieg durch die Röhren, sammle Münzen und werde zur Hühner-Legende!</p><div class="map-picker"><button class="secondary" id="mapPrev" type="button" aria-label="Vorherige Karte">&lt;&lt;</button><span class="pill" id="mapName">PIXEL-WIESE</span><button class="secondary" id="mapNext" type="button" aria-label="Nächste Karte">&gt;&gt;</button></div><div class="pill">BEST: <b id="bestMenu">0</b></div><div class="actions"><button class="wide" id="play">> LOSFLIEGEN</button><button class="secondary wide" id="openSkins">VOGEL-SKINS</button><button class="secondary wide" id="levelOpen">LEVEL MAKER</button><button class="secondary wide" id="settingsMenuOpen">SETTINGS</button></div><p class="hint">TIPPE / KLICKE / LEERTASTE ZUM FLIEGEN</p></div></div>
