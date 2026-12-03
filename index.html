@@ -288,6 +288,40 @@ body{min-height:100svh;min-height:100dvh}
  #skins #closeSkins{min-height:25px;padding:3px}
 }
 
+
+/* Main menu uses the full viewport so every control stays visible on short screens */
+#menu.overlay{
+ position:fixed;inset:0;z-index:20;
+ display:flex;align-items:center;justify-content:center;
+ padding:12px;overflow:hidden;
+}
+#menu.overlay.hidden{display:none!important}
+#menu .panel{
+ width:min(100%,440px);
+ max-height:calc(100dvh - 24px);
+ height:auto;overflow:hidden;
+ padding:clamp(10px,2.2vh,20px);
+}
+#menu .panel:before{margin-bottom:clamp(5px,1.2vh,10px)}
+#menu .mascot{font-size:clamp(20px,4.5vh,34px);margin:2px;line-height:1.15}
+#menu h1{font-size:clamp(16px,3.2vh,23px);line-height:1.4;margin-bottom:3px}
+#menu p{font-size:clamp(17px,2.8vh,22px);line-height:1.12;margin:5px 0 8px}
+#menu .map-picker{margin:clamp(4px,1vh,9px) 0}
+#menu .actions{margin-top:clamp(5px,1.2vh,10px);gap:8px}
+#menu .actions button{min-height:38px;padding:8px 10px}
+#menu .hint{font-size:clamp(15px,2.2vh,18px);margin:5px 0 0}
+@media(max-height:500px){
+ #menu .panel{padding:7px 10px}
+ #menu .panel:before{height:4px;margin-bottom:3px}
+ #menu .mascot{font-size:18px}
+ #menu h1{font-size:14px;line-height:1.25}
+ #menu p{font-size:15px;margin:2px 0 4px}
+ #menu .map-picker{margin:3px 0}
+ #menu .actions{margin-top:3px;gap:5px}
+ #menu .actions button{min-height:30px;padding:5px}
+ #menu .hint{font-size:14px;margin-top:3px}
+}
+
 </style></head>
 <body><main class="shell">
 <div class="topbar"><div class="brand">FLAPPY CHICKEN</div><div class="top-actions"><div class="pill"><span class="coin-label">COINS</span> <b id="wallet">0</b></div><button class="secondary" id="fullscreen" type="button" aria-label="Vollbild umschalten">FULLSCREEN</button></div></div>
