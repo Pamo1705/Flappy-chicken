@@ -136,7 +136,7 @@ const W=700,H=394,maps=[{id:'day',name:'☀️ Pixel-Wiese',sky:'#72c5d0',ground
 {id:'flamingo',name:'Flamingo',emoji:'🦩',cost:90},{id:'peacock',name:'Pfau',emoji:'🦚',cost:110},{id:'phoenix',name:'Phönix',emoji:'🔥',cost:140}
 ];
 let saved={};try{saved=JSON.parse(localStorage.getItem('flappyChickenSave')||'{}')}catch{}
-let wallet=saved.wallet||0,best=saved.best||0,unlocked=saved.unlocked||['chicken'],selected=saved.selected||'chicken',mapIndex=Math.max(0,maps.findIndex(m=>m.id===saved.map));
+let wallet=Number.isFinite(Number(saved.wallet))?Math.max(0,Math.floor(Number(saved.wallet))):0,best=Number.isFinite(Number(saved.best))?Math.max(0,Math.floor(Number(saved.best))):0,unlocked=Array.isArray(saved.unlocked)?saved.unlocked.filter(id=>skins.some(s=>s.id===id)):['chicken'],selected=skins.some(s=>s.id===saved.selected)?saved.selected:'chicken',mapIndex=Math.max(0,maps.findIndex(m=>m.id===saved.map));
 if(!unlocked.includes('chicken'))unlocked.unshift('chicken');
 const persist=()=>{const activeSkin=skins.find(s=>s.id===selected)||skins[0];selected=activeSkin.id;localStorage.setItem('flappyChickenSave',JSON.stringify({wallet,best,unlocked,selected,map:maps[mapIndex].id}));$('wallet').textContent=wallet;$('bestMenu').textContent=best;$('menuBird').textContent=activeSkin.emoji};
 let state='menu',bird={x:112,y:190,vy:0,rot:0},pipes=[],coins=[],items=[],particles=[],score=0,runCoins=0,frame=0,speed=3.1,gap=118,power={},last=0,deathTimer=0;
