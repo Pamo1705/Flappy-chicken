@@ -8,10 +8,6 @@
 
 **Flappy Chicken** ist ein buntes, pixeliges Arcade-Spiel im Stil des klassischen Flappy-Gameplays. Weiche Hindernissen aus, sammle Münzen, schalte neue Vogel-Skins frei und knacke deinen Highscore!
 
-<p align="center">
-  **[▶ Jetzt kostenlos im Browser spielen](https://pamo1705.github.io/Flappy-chicken/)**
-</p>
-
 ## ✨ Spiel-Highlights
 
 - 🐤 **Neun Vogel-Varianten:** Spiele mit dem Huhn oder schalte acht weitere Skins frei.
@@ -35,9 +31,7 @@ Auf Mobilgeräten werden Hoch- und Querformat unterstützt. Für ein besonders i
 
 ### Direkt im Browser
 
-Du musst nichts installieren:
-
-**[Flappy Chicken starten](https://pamo1705.github.io/Flappy-chicken/)**
+Du musst nichts installieren.
 
 ### Lokal auf deinem Rechner
 
