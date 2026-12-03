@@ -234,6 +234,60 @@ button.secondary{background:#d6f1dc;color:#302b45;box-shadow:4px 4px 0 #302b45}
  .footer{margin-top:5px}
 }
 
+
+/* Fit every menu into the game frame: no internal or page scrolling */
+html,body{overflow:hidden}
+body{min-height:100svh;min-height:100dvh}
+.overlay{padding:clamp(5px,1.5vw,12px);overflow:hidden}
+.overlay>.panel{max-height:100%;min-height:0;overflow:hidden}
+#menu .panel{padding:clamp(8px,1.8vw,16px)}
+#menu .panel:before{margin-bottom:7px}
+#menu .mascot{font-size:clamp(20px,4vw,30px);margin:2px}
+#menu p{font-size:clamp(17px,2.5vw,21px);margin:5px 0 8px}
+#menu .map-picker{margin:7px 0;gap:7px}
+#menu .actions{margin-top:7px;gap:7px}
+#menu .hint{font-size:clamp(15px,2vw,18px);margin:6px 0 0}
+#skins .panel{width:min(100%,520px);display:flex;flex-direction:column;gap:4px;padding:clamp(8px,1.6vw,14px)}
+#skins h2{margin:0}
+#skins p{margin:2px 0 4px;font-size:clamp(16px,2.3vw,20px)}
+#skins .skin-grid{flex:1 1 auto;min-height:0;max-height:none;overflow:hidden;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:clamp(4px,1vw,8px);padding:3px}
+#skins .skin{min-height:0;padding:4px 3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+#skins .skin .bird{min-height:0;width:100%;height:clamp(30px,7vw,48px);margin:0}
+#skins .skin-sprite{width:min(100%,52px);height:100%;max-height:42px}
+#skins .skin b{min-height:0;font-size:clamp(7px,1.15vw,9px);line-height:1.3}
+#skins .skin small{min-height:0;font-size:clamp(12px,1.9vw,16px);line-height:1.1}
+#skins .skin button{min-height:26px;padding:4px 2px;font-size:clamp(7px,1vw,9px)!important;line-height:1.2}
+#skins .actions{flex:0 0 auto;margin-top:3px}
+#skins #closeSkins{min-height:32px;padding:6px 10px}
+#gameover .panel{overflow:hidden}
+@media(max-width:600px){
+ .stage{width:min(100%,calc((100dvh - 100px)*1.77778))}
+ #skins .panel{padding:7px}
+ #skins .skin .bird{height:clamp(27px,8vw,40px)}
+ #skins .skin button{min-height:24px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ body{padding:3px}
+ .stage{width:min(100%,calc((100dvh - 42px)*1.77778))}
+ .overlay{padding:4px}
+ #menu .panel{padding:5px 8px}
+ #menu .panel:before{height:4px;margin-bottom:3px}
+ #menu .mascot{font-size:18px}
+ #menu h1{font-size:14px;line-height:1.25}
+ #menu p{font-size:15px;margin:2px 0 4px}
+ #menu .map-picker{margin:3px 0}
+ #menu .actions{margin-top:3px}
+ #menu .hint{font-size:14px;margin-top:3px}
+ #skins .panel{gap:2px;padding:4px}
+ #skins h2{font-size:11px}
+ #skins p{font-size:14px;margin:0}
+ #skins .skin .bird{height:25px}
+ #skins .skin{padding:2px}
+ #skins .skin small{font-size:12px}
+ #skins .skin button{min-height:20px;padding:2px}
+ #skins #closeSkins{min-height:25px;padding:3px}
+}
+
 </style></head>
 <body><main class="shell">
 <div class="topbar"><div class="brand">FLAPPY CHICKEN</div><div class="top-actions"><div class="pill"><span class="coin-label">COINS</span> <b id="wallet">0</b></div><button class="secondary" id="fullscreen" type="button" aria-label="Vollbild umschalten">FULLSCREEN</button></div></div>
@@ -403,6 +457,3 @@ $('mapName').textContent=maps[mapIndex].name;$('mapPrev').onclick=()=>{mapIndex=
 persist();render();requestAnimationFrame(loop);
 })();
 </script></body></html>
-/* Crisp skin previews and collectible power-up tiles */
-.skin{overflow:hidden;min-width:0}.skin b{display:block;min-height:22px;font-size:clamp(8px,1.35vw,10px)}.skin small{font-size:clamp(15px,2.4vw,18px);white-space:nowrap}.skin-sprite{shape-rendering:crispEdges}
-.power{z-index:3;padding:10px 13px;border-width:3px;box-shadow:4px 4px 0 #302b45,0 0 0 3px #fff2b8;font-size:clamp(8px,1.55vw,11px);text-align:center}
