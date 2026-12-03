@@ -449,6 +449,98 @@ body{min-height:100dvh;align-items:center;padding:clamp(6px,1.5vw,16px)}
 .level-tile[data-height="4"] .pipe-preview{transform:translateY(7px)}
 .level-tile small{font:12px 'VT323',monospace}
 @media(max-height:520px) and (orientation:landscape){.level-grid{gap:3px;padding:2px}.level-tile{aspect-ratio:1.4;padding:2px!important}.level-tile .pipe-preview{height:20px}}
+
+/* Final menu layout pass: predictable sizing, clear hierarchy, no clipped controls */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.top-actions{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap}
+.top-actions button{min-height:36px;padding:7px 9px;font-size:clamp(8px,1.35vw,10px)!important}
+.stage{isolation:isolate}
+.overlay{z-index:5;display:flex;align-items:center;justify-content:center;overflow-y:auto;overscroll-behavior:contain;padding:clamp(8px,2vw,18px)}
+.overlay.hidden{display:none!important}
+.overlay>.panel{
+ width:min(94%,470px);max-width:470px;max-height:calc(100% - 8px);min-height:0;
+ overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;
+ display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;
+ gap:clamp(5px,1.2vh,10px);padding:clamp(10px,2.1vw,19px);
+ scrollbar-width:thin;scrollbar-color:#d58b43 #fff2b8;
+}
+.overlay>.panel:before{flex:0 0 6px;width:100%;margin:0 0 4px;height:6px}
+.overlay h1,.overlay h2{text-align:center;margin:0}
+.overlay p{text-align:center;margin:2px 0 5px}
+.overlay .actions{width:100%;max-width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:5px 0 0}
+.overlay .actions button{width:100%;min-width:0;min-height:40px;padding:8px 6px;overflow-wrap:anywhere}
+#menu .panel{width:min(92%,460px);align-items:center;gap:clamp(5px,1.2vh,10px);padding:clamp(12px,2.4vw,22px)}
+#menu .panel:before{margin-bottom:5px}
+#menu .mascot{font-size:clamp(23px,5vh,38px);margin:0;line-height:1.15}
+#menu h1{font-size:clamp(16px,3.4vw,24px);line-height:1.45}
+#menu p{font-size:clamp(17px,2.4vw,22px);line-height:1.15;margin:0;max-width:34ch}
+#menu .map-picker{width:100%;display:grid;grid-template-columns:42px minmax(0,1fr) 42px;gap:8px;margin:3px 0}
+#menu .map-picker button{width:100%;min-width:0;min-height:38px;padding:6px}
+#menu .map-picker .pill{min-width:0;width:100%;display:flex;align-items:center;justify-content:center;text-align:center;overflow-wrap:anywhere}
+#menu .panel>.pill{align-self:center}
+#menu .actions{max-width:360px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:5px}
+#menu .actions button{min-height:42px}
+#menu .hint{font-size:clamp(15px,2vw,18px);margin:0;line-height:1.15}
+#gameover .panel{align-items:center}
+#gameover .actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+#gameover #home{grid-column:1/-1}
+#skins .panel{width:min(96%,560px);align-items:center}
+#skins .skin-grid{width:100%;max-height:none;min-height:0;overflow-y:auto;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(104px,1fr);gap:8px;padding:4px}
+#skins .skin{min-width:0;overflow:hidden}
+#skins .skin b{overflow-wrap:anywhere;text-align:center}
+#skins .actions{max-width:260px;grid-template-columns:1fr}
+#settings .panel,#levelEditor .panel{width:min(94%,500px);align-items:center}
+#settings .panel>p{max-width:38ch}
+#settings .lang-actions{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;max-width:390px}
+#settings .lang-actions button{min-width:0;min-height:42px;padding:7px 3px!important;font-size:clamp(8px,1.35vw,10px)!important}
+#settings #resetWarning{font-size:clamp(16px,2.2vw,20px);line-height:1.15;max-width:35ch}
+#settings .actions:not(.lang-actions){max-width:320px;grid-template-columns:1fr}
+#levelEditor .editor-panel{width:min(94%,500px)}
+#levelEditor .level-grid{grid-template-columns:repeat(5,minmax(0,1fr));width:100%;gap:clamp(4px,1vw,8px)}
+#levelEditor .level-tile{min-width:0;aspect-ratio:1.25}
+#levelEditor .actions{grid-template-columns:repeat(2,minmax(0,1fr));max-width:370px}
+#levelEditor #editorBack{grid-column:1/-1}
+@media(max-width:480px){
+ .topbar{align-items:flex-start}
+ .top-actions{gap:5px}
+ .top-actions button{font-size:8px!important;padding:6px 7px;min-height:32px}
+ .top-actions .pill{padding:7px 8px;font-size:8px}
+ #menu .panel{width:96%;padding:10px}
+ #menu .actions{grid-template-columns:1fr;max-width:290px;gap:6px}
+ #menu .actions button{min-height:36px}
+ #menu p{font-size:18px}
+ #skins .skin-grid{grid-auto-rows:minmax(92px,1fr);gap:5px}
+ #skins .skin{padding:5px 3px}
+ #levelEditor .level-tile{aspect-ratio:1.05}
+}
+@media(max-height:560px) and (orientation:landscape){
+ body{padding:3px}
+ .topbar{margin:0 0 4px;min-height:28px}
+ .top-actions button{min-height:27px;padding:4px 6px}
+ .stage{width:min(100%,calc((100dvh - 45px)*1.77778))}
+ .overlay{padding:5px}
+ .overlay>.panel{max-height:100%;padding:7px 10px;gap:3px}
+ .overlay>.panel:before{height:4px;flex-basis:4px;margin-bottom:1px}
+ #menu .panel{width:min(90%,430px);gap:3px;padding:6px 10px}
+ #menu .mascot{font-size:19px}
+ #menu h1{font-size:14px;line-height:1.3}
+ #menu p{font-size:15px;line-height:1.05}
+ #menu .map-picker{margin:1px 0;gap:5px}
+ #menu .map-picker button{min-height:27px}
+ #menu .actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin:2px 0}
+ #menu .actions button{min-height:28px;padding:4px;font-size:8px!important}
+ #menu .hint{font-size:13px}
+ #skins .skin-grid{grid-auto-rows:minmax(68px,1fr);gap:4px}
+ #skins .skin .bird{min-height:28px;height:28px}
+ #skins .skin button{min-height:22px;padding:3px;font-size:8px!important}
+ #settings .panel,#levelEditor .panel{width:min(92%,460px)}
+ #settings #resetWarning{font-size:14px}
+ #settings .lang-actions button{min-height:28px}
+ #levelEditor .level-tile{aspect-ratio:1.6}
+ #levelEditor .level-tile .pipe-preview{height:17px}
+ #levelEditor .actions button{min-height:27px;padding:4px}
+ .footer{display:none}
+}
 </style></head>
 <body><main class="shell">
 <div class="topbar"><div class="brand">FLAPPY CHICKEN</div><div class="top-actions"><div class="pill"><span class="coin-label">COINS</span> <b id="wallet">0</b></div><button class="secondary" id="fullscreen" type="button">FULLSCREEN</button><button class="secondary" id="settingsOpen" type="button">SETTINGS</button></div></div>
@@ -469,7 +561,8 @@ const W=700,H=394,maps=[{id:'day',name:'PIXEL-WIESE',sky:'#72c5d0',ground:'#83c8
 {id:'parrot',name:'Papagei',mark:'PAR',cost:45},{id:'penguin',name:'Pinguin',mark:'PNG',cost:60},{id:'eagle',name:'Adler',mark:'EGL',cost:75},
 {id:'flamingo',name:'Flamingo',mark:'FLA',cost:90},{id:'peacock',name:'Pfau',mark:'PEA',cost:110},{id:'phoenix',name:'Phönix',mark:'PHX',cost:140}
 ];
-let saved={};try{saved=JSON.parse(localStorage.getItem('flappyChickenSave')||'{}')}catch{}\nlet language=['de','en','fr'].includes(saved.language)?saved.language:'de';let customLevel=Array.isArray(saved.customLevel)&&saved.customLevel.length===10?saved.customLevel.map(v=>Math.max(0,Math.min(4,Number(v)||0))):[1,3,0,2,4,1,3,2,0,4];let customMode=false;
+let saved={};try{saved=JSON.parse(localStorage.getItem('flappyChickenSave')||'{}')}catch{}
+let language=['de','en','fr'].includes(saved.language)?saved.language:'de';let customLevel=Array.isArray(saved.customLevel)&&saved.customLevel.length===10?saved.customLevel.map(v=>Math.max(0,Math.min(4,Number(v)||0))):[1,3,0,2,4,1,3,2,0,4];let customMode=false;
 let wallet=Number.isFinite(Number(saved.wallet))?Math.max(0,Math.floor(Number(saved.wallet))):0,best=Number.isFinite(Number(saved.best))?Math.max(0,Math.floor(Number(saved.best))):0,unlocked=Array.isArray(saved.unlocked)?saved.unlocked.filter(id=>skins.some(s=>s.id===id)):['chicken'],selected=skins.some(s=>s.id===saved.selected)?saved.selected:'chicken',mapIndex=Math.max(0,maps.findIndex(m=>m.id===saved.map));
 if(!unlocked.includes('chicken'))unlocked.unshift('chicken');
 const persist=()=>{const activeSkin=skins.find(s=>s.id===selected)||skins[0];selected=activeSkin.id;localStorage.setItem('flappyChickenSave',JSON.stringify({wallet,best,unlocked,selected,map:maps[mapIndex].id,language,customLevel}));$('wallet').textContent=wallet;$('bestMenu').textContent=best;$('menuBird').textContent=activeSkin.mark};
@@ -610,7 +703,8 @@ function openLevelEditor(){['menu','skins','gameover','settings'].forEach(id=>$(
 function saveCustomLevel(){persist();$('levelInfo').textContent=language==='fr'?'NIVEAU ENREGISTRÉ':language==='en'?'LEVEL SAVED':'LEVEL GESPEICHERT'}
 function playCustomLevel(){customMode=true;reset();state='playing';$('menu').classList.add('hidden');$('gameover').classList.add('hidden');$('skins').classList.add('hidden');$('settings').classList.add('hidden');$('levelEditor').classList.add('hidden');$('hud').classList.remove('hidden');customLevel.forEach((h,i)=>spawn(310+i*220,[75,105,135,165,195][h]));}
 function resetAllData(){const ok=confirm(language==='fr'?'Effacer définitivement toutes les données ?':language==='en'?'Permanently erase all game data?':'Alle gespeicherten Spieldaten dauerhaft löschen?');if(!ok)return;localStorage.removeItem('flappyChickenSave');wallet=0;best=0;unlocked=['chicken'];selected='chicken';mapIndex=0;language='de';customLevel=[1,3,0,2,4,1,3,2,0,4];customMode=false;state='menu';persist();applyLanguage();renderLevelGrid();$('settings').classList.add('hidden');$('menu').classList.remove('hidden');$('hud').classList.add('hidden')}
-\nfunction showSkins(){stateBeforeSkins=state;$('menu').classList.add('hidden');$('gameover').classList.add('hidden');$('skins').classList.remove('hidden');drawSkins()}
+
+function showSkins(){stateBeforeSkins=state;$('menu').classList.add('hidden');$('gameover').classList.add('hidden');$('skins').classList.remove('hidden');drawSkins()}
 let stateBeforeSkins='menu';
 function drawSkins(){
  $('skinGrid').innerHTML='';
@@ -621,7 +715,8 @@ function drawSkins(){
  el.querySelector('button').onclick=()=>{if(!own){if(wallet<s.cost)return;wallet-=s.cost;unlocked.push(s.id)}selected=s.id;persist();drawSkins()};$('skinGrid').appendChild(el)
  }
 }
-$('play').onclick=start;$('retry').onclick=start;\n$('settingsOpen').onclick=openSettings;$('settingsMenuOpen').onclick=openSettings;$('settingsBack').onclick=closeSettings;$('resetData').onclick=resetAllData;document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{language=b.dataset.lang;persist();applyLanguage()});$('levelOpen').onclick=openLevelEditor;$('editorBack').onclick=()=>{$('levelEditor').classList.add('hidden');$('menu').classList.remove('hidden')};$('saveLevel').onclick=saveCustomLevel;$('playLevel').onclick=playCustomLevel;$('openSkins').onclick=showSkins;$('endSkins').onclick=showSkins;$('closeSkins').onclick=()=>{$('skins').classList.add('hidden');if(stateBeforeSkins==='over')$('gameover').classList.remove('hidden');else $('menu').classList.remove('hidden');persist()};
+$('play').onclick=start;$('retry').onclick=start;
+$('settingsOpen').onclick=openSettings;$('settingsMenuOpen').onclick=openSettings;$('settingsBack').onclick=closeSettings;$('resetData').onclick=resetAllData;document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{language=b.dataset.lang;persist();applyLanguage()});$('levelOpen').onclick=openLevelEditor;$('editorBack').onclick=()=>{$('levelEditor').classList.add('hidden');$('menu').classList.remove('hidden')};$('saveLevel').onclick=saveCustomLevel;$('playLevel').onclick=playCustomLevel;$('openSkins').onclick=showSkins;$('endSkins').onclick=showSkins;$('closeSkins').onclick=()=>{$('skins').classList.add('hidden');if(stateBeforeSkins==='over')$('gameover').classList.remove('hidden');else $('menu').classList.remove('hidden');persist()};
 $('home').onclick=()=>{state='menu';$('gameover').classList.add('hidden');$('menu').classList.remove('hidden');$('hud').classList.add('hidden');persist()};
 canvas.addEventListener('pointerdown',e=>{e.preventDefault();if(state==='playing')flap()});
 window.addEventListener('keydown',e=>{if(['Space','ArrowUp','KeyW'].includes(e.code)){e.preventDefault();if(state==='playing')flap();else if(state==='menu')start()}});
