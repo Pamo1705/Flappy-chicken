@@ -476,11 +476,11 @@ body{min-height:100dvh;align-items:center;padding:clamp(6px,1.5vw,16px)}
 #settings .lang-actions button{min-width:0;min-height:42px;padding:7px 3px!important;font-size:clamp(8px,1.35vw,10px)!important}
 #settings #resetWarning{font-size:clamp(16px,2.2vw,20px);line-height:1.15;max-width:35ch}
 #settings .actions:not(.lang-actions){max-width:320px;grid-template-columns:1fr}
-#levelEditor .editor-panel{width:min(94%,500px)}
-#levelEditor .level-grid{grid-template-columns:repeat(5,minmax(0,1fr));width:100%;gap:clamp(4px,1vw,8px)}
-#levelEditor .level-tile{min-width:0;aspect-ratio:1.25}
-#levelEditor .actions{grid-template-columns:repeat(2,minmax(0,1fr));max-width:370px}
-#levelEditor #editorBack{grid-column:1/-1}
+
+
+
+
+
 @media(max-width:480px){
  .topbar{align-items:flex-start}
  .top-actions{gap:5px}
@@ -492,7 +492,7 @@ body{min-height:100dvh;align-items:center;padding:clamp(6px,1.5vw,16px)}
  #menu p{font-size:18px}
  #skins .skin-grid{grid-auto-rows:minmax(92px,1fr);gap:5px}
  #skins .skin{padding:5px 3px}
- #levelEditor .level-tile{aspect-ratio:1.05}
+ 
 }
 @media(max-height:560px) and (orientation:landscape){
  body{padding:3px}
@@ -517,9 +517,9 @@ body{min-height:100dvh;align-items:center;padding:clamp(6px,1.5vw,16px)}
  #settings .panel{width:min(92%,460px)}
  #settings #resetWarning{font-size:14px}
  #settings .lang-actions button{min-height:28px}
- #levelEditor .level-tile{aspect-ratio:1.6}
- #levelEditor .level-tile .pipe-preview{height:17px}
- #levelEditor .actions button{min-height:27px;padding:4px}
+ 
+ 
+ 
  .footer{display:none}
 }
 
@@ -704,7 +704,7 @@ function render(t=0){ctx.imageSmoothingEnabled=false;drawBg(frozenBackgroundTime
 function reset(){score=0;runCoins=0;frame=0;deathTimer=0;frozenBackgroundTime=null;const mode=flightModes.find(m=>m.id===selectedMode)||flightModes[0];speed=3.1*mode.speed;gap=126*mode.gap;pipes=[];coins=[];items=[];particles=[];power={};bird={x:112,y:190,vy:0,rot:0};$('score').textContent=0;$('runCoins').textContent=0;$('powerLabel').style.display='none'}
 function start(){reset();spawn(310);state='playing';$('menu').classList.add('hidden');$('gameover').classList.add('hidden');$('skins').classList.add('hidden');$('hud').classList.remove('hidden');flap()}
 function flap(){if(state!=='playing')return;bird.vy=-5.4;for(let i=0;i<4;i++)particles.push({x:bird.x-15,y:bird.y+rand(-8,8),vx:rand(-2,0),vy:rand(-1,1),life:20})}
-function spawn(x=W+20,fixedTop=null){const mode=flightModes.find(m=>m.id===selectedMode)||flightModes[0];const maxTop=Math.max(mode.minTop,H-mode.maxTop-gap);let top=fixedTop===null?rand(mode.minTop,maxTop):fixedTop;top=Math.max(24,Math.min(H-gap-24,top));pipes.push({x,top,bottom:top+gap,passed:false});let cy=top+gap/2;coins.push({x:x+105,y:cy+rand(-18,18),taken:false});if(Math.random()<.7){let types=['shield','magnet','slow','double'];items.push({x:x+175,y:rand(70,320),type:types[Math.floor(Math.random()*4)]})}}
+function spawn(x=W+20,fixedTop=null){const mode=flightModes.find(m=>m.id===selectedMode)||flightModes[0];const maxTop=Math.min(mode.maxTop,H-gap-24);let top=fixedTop===null?rand(mode.minTop,maxTop):fixedTop;top=Math.max(24,Math.min(H-gap-24,top));pipes.push({x,top,bottom:top+gap,passed:false});let cy=top+gap/2;coins.push({x:x+105,y:cy+rand(-18,18),taken:false});if(Math.random()<.7){let types=['shield','magnet','slow','double'];items.push({x:x+175,y:rand(70,320),type:types[Math.floor(Math.random()*4)]})}}
 function activate(type){const duration={shield:360,magnet:600,slow:300,double:600};power[type]=Math.max(power[type]||0,duration[type]);updatePowerLabel();}function updatePowerLabel(){const labels={shield:'SCHUTZ',magnet:'MAGNET',slow:'ZEITLUPE',double:'2X MÜNZEN'};const active=Object.keys(power).filter(k=>power[k]>0);$('powerLabel').textContent=active.map(k=>labels[k]+' '+Math.ceil(power[k]/60)+'s').join('  |  ');$('powerLabel').style.display=active.length?'block':'none'}
 function collect(){runCoins++;wallet+=power.double?2:1;$('runCoins').textContent=runCoins;persist()}
 function end(){if(state!=='playing')return;frozenBackgroundTime=last;state='dying';deathTimer=0;bird.vy=-2.2;bird.rot=.25}
@@ -735,9 +735,9 @@ function drawModes(){const grid=$('modeGrid');grid.innerHTML='';flightModes.forE
 function openSettings(){['menu','skins','gameover','modePicker'].forEach(id=>$(id).classList.add('hidden'));$('settings').classList.remove('hidden')}
 function closeSettings(){ $('settings').classList.add('hidden'); if(state==='over')$('gameover').classList.remove('hidden');else $('menu').classList.remove('hidden')}
 const translations={
-de:{play:'> LOSFLIEGEN',skins:'VOGEL-SKINS',level:'LEVEL MAKER',settings:'EINSTELLUNGEN',back:'ZURÜCK',language:'SPRACHE',reset:'DATEN LÖSCHEN',warning:'ACHTUNG: ALLE SPIELSTÄNDE, MÜNZEN UND FREISCHALTUNGEN WERDEN DAUERHAFT GELÖSCHT.',editor:'LEVEL MAKER',help:'Tippe ein Feld an, um die Höhe der Röhren-Lücke zu ändern.',save:'LEVEL SPEICHERN',launch:'LEVEL SPIELEN',sections:'10 ABSCHNITTE · 5 HÖHEN'},
-en:{play:'> START FLYING',skins:'BIRD SKINS',level:'LEVEL MAKER',settings:'SETTINGS',back:'BACK',language:'LANGUAGE',reset:'RESET DATA',warning:'WARNING: ALL SCORES, COINS AND UNLOCKS WILL BE PERMANENTLY DELETED.',editor:'LEVEL MAKER',help:'Tap a tile to change the pipe-gap height.',save:'SAVE LEVEL',launch:'PLAY LEVEL',sections:'10 SECTIONS · 5 HEIGHTS'},
-fr:{play:'> DÉCOLLER',skins:'SKINS D’OISEAUX',level:'ÉDITEUR DE NIVEAU',settings:'PARAMÈTRES',back:'RETOUR',language:'LANGUE',reset:'EFFACER LES DONNÉES',warning:'ATTENTION : SCORES, PIÈCES ET DÉBLOCAGES SERONT DÉFINITIVEMENT SUPPRIMÉS.',editor:'ÉDITEUR DE NIVEAU',help:'Touchez une case pour changer la hauteur du passage.',save:'ENREGISTRER',launch:'JOUER CE NIVEAU',sections:'10 SECTIONS · 5 HAUTEURS'}
+de:{play:'> LOSFLIEGEN',skins:'VOGEL-SKINS',settings:'EINSTELLUNGEN',back:'ZURÜCK',language:'SPRACHE',reset:'DATEN LÖSCHEN',warning:'ACHTUNG: ALLE SPIELSTÄNDE, MÜNZEN UND FREISCHALTUNGEN WERDEN DAUERHAFT GELÖSCHT.'},
+en:{play:'> START FLYING',skins:'BIRD SKINS',settings:'SETTINGS',back:'BACK',language:'LANGUAGE',reset:'RESET DATA',warning:'WARNING: ALL SCORES, COINS AND UNLOCKS WILL BE PERMANENTLY DELETED.'},
+fr:{play:'> DÉCOLLER',skins:'SKINS D’OISEAUX',settings:'PARAMÈTRES',back:'RETOUR',language:'LANGUE',reset:'EFFACER LES DONNÉES',warning:'ATTENTION : SCORES, PIÈCES ET DÉBLOCAGES SERONT DÉFINITIVEMENT SUPPRIMÉS.'}
 };
 function applyLanguage(){const t=translations[language];document.documentElement.lang=language;$('play').textContent=t.play;$('openSkins').textContent=t.skins;$('settingsMenuOpen').textContent=t.settings;$('settingsOpen').textContent=t.settings;$('settingsTitle').textContent=t.settings;$('languageLabel').textContent=t.language;$('resetData').textContent=t.reset;$('resetWarning').textContent=t.warning;$('settingsBack').textContent=t.back;$('closeSkins').textContent=t.back}
 function resetAllData(){const ok=confirm(language==='fr'?'Effacer définitivement toutes les données ?':language==='en'?'Permanently erase all game data?':'Alle gespeicherten Spieldaten dauerhaft löschen?');if(!ok)return;localStorage.removeItem('flappyChickenSave');wallet=0;best=0;unlocked=['chicken'];selected='chicken';mapIndex=0;language='de';state='menu';persist();applyLanguage();$('settings').classList.add('hidden');$('menu').classList.remove('hidden');$('hud').classList.add('hidden')}
