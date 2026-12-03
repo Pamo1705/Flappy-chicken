@@ -577,6 +577,40 @@ body{min-height:100dvh;align-items:center;padding:clamp(6px,1.5vw,16px)}
  #menu .actions button{min-height:27px;padding:4px;font-size:8px!important}
  #menu .hint{font-size:13px}
 }
+
+/* Skin picker: the skin list is the only scrollable menu area. */
+html,body{overflow:hidden}
+.overlay{overflow:hidden}
+.overlay>.panel{overflow:hidden}
+#skins .panel{display:flex;flex-direction:column;min-height:0;max-height:100%;overflow:hidden}
+#skins .skin-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-template-rows:none;
+  grid-auto-rows:minmax(112px,auto);
+  align-content:start;
+  flex:1 1 0;
+  min-height:0;
+  max-height:none;
+  overflow-x:hidden;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;
+  padding:5px 7px 10px;
+}
+#skins .skin{min-height:0}
+#skins .skin .bird{height:clamp(30px,7vw,48px);min-height:30px}
+#skins .skin button{flex:0 0 auto}
+@media(max-width:600px){
+  #skins .skin-grid{grid-auto-rows:minmax(104px,auto);gap:7px;padding:4px}
+  #skins .skin{padding:5px 3px}
+  #skins .skin .bird{height:clamp(28px,8vw,40px)}
+}
+@media(max-height:520px) and (orientation:landscape){
+  #skins .skin-grid{grid-auto-rows:minmax(90px,auto)}
+}
+
 </style></head>
 <body><main class="shell">
 <div class="topbar"><div class="brand">FLAPPY CHICKEN</div><div class="top-actions"><div class="pill"><span class="coin-label">COINS</span> <b id="wallet">0</b></div><button class="secondary" id="fullscreen" type="button">FULLSCREEN</button><button class="secondary" id="settingsOpen" type="button">SETTINGS</button></div></div>
