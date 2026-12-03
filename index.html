@@ -249,7 +249,7 @@ items.forEach(i=>{i.x-=v;if(!i.taken&&Math.hypot(i.x-bird.x,i.y-bird.y)<32){i.ta
 pipes=pipes.filter(p=>p.x>-90);coins=coins.filter(c=>c.x>-30&&!c.taken);items=items.filter(i=>i.x>-30&&!i.taken);
 for(const k of Object.keys(power))if(power[k]>0){power[k]--;if(power[k]===0){if(k==='shield'){}else{$('powerLabel').style.display='none'}}}
 particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.life--});particles=particles.filter(p=>p.life>0);
-let hit=maps[mapIndex].id==='space'?(bird.y>H-12||bird.y<12):(bird.y>346||bird.y<0);for(const p of pipes){if(bird.x+17>p.x&&bird.x-17<p.x+62&&(bird.y-15<p.top||bird.y+15>p.bottom))hit=true}
+let hit=bird.y>346||bird.y<0;for(const p of pipes){if(bird.x+17>p.x&&bird.x-17<p.x+62&&(bird.y-15<p.top||bird.y+15>p.bottom))hit=true}
 if(hit){if(power.shield){power.shield=0;bird.y=190;bird.x=112;bird.vy=-4; pipes=pipes.filter(p=>p.x>bird.x+24)}else end()}
 }
 function loop(t){let dt=Math.min(32,t-last||16);last=t;if(state==='playing'||state==='dying'||state==='lying')update(dt/16);render(t);requestAnimationFrame(loop)}
