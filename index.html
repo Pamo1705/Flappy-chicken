@@ -117,6 +117,20 @@ body{align-items:center;padding:clamp(8px,2vw,20px);overflow-y:auto}
  .mascot{font-size:38px}
 }
 
+
+/* Clearer, consistent arcade typography and controls */
+@import url('https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap');
+body{font-family:'VT323',monospace;letter-spacing:.25px}
+.brand,h1,h2,.pill,.hud span,.power,button,.skin{font-family:'Silkscreen','Press Start 2P',monospace}
+.brand{font-size:clamp(9px,2.1vw,11px);line-height:1.6}
+h1{font-size:clamp(14px,3.2vw,20px);line-height:1.55;letter-spacing:0}
+h2{font-size:clamp(11px,2.5vw,14px);line-height:1.55;letter-spacing:0}
+p,.hint,.footer{font-family:'VT323',monospace;font-size:clamp(18px,2.7vw,23px);line-height:1.12;letter-spacing:.25px}
+button{font-size:clamp(9px,1.7vw,11px)!important;line-height:1.55;letter-spacing:0;padding:12px 14px}
+.pill,.hud span,.power{font-size:clamp(8px,1.45vw,10px);line-height:1.55;letter-spacing:0}
+.skin{font-size:9px;line-height:1.5;letter-spacing:0}.skin small{font-family:'VT323',monospace;font-size:18px}
+.map-picker .pill{font-size:8px;line-height:1.55}
+@media(max-width:420px){button{font-size:8px!important;padding:10px 9px}.pill,.hud span,.power{font-size:7px}.brand{font-size:8px}}
 </style></head>
 <body><main class="shell">
 <div class="topbar"><div class="brand">🐣 FLAPPY CHICKEN</div><div class="top-actions"><div class="pill"><span class="pixel-coin">◆</span> <b id="wallet">0</b></div><button class="secondary" id="fullscreen" type="button" aria-label="Vollbild umschalten">⛶ Vollbild</button></div></div>
@@ -143,27 +157,27 @@ let state='menu',bird={x:112,y:190,vy:0,rot:0},pipes=[],coins=[],items=[],partic
 const rand=(a,b)=>Math.random()*(b-a)+a;
 function drawBg(t){
  const m=maps[mapIndex],time=t/1000;
- if(m.id==='space'){drawSpaceBackground(t);return;}
  const palettes={
  day:{sky:'#72c5d0',cloud:'#efffe1',far:'#a6d9d0',city:'#8ec9c2',bush:'#4da95a',leaf:'#76c85a',ground:'#f5c27b'},
  night:{sky:'#17264f',cloud:'#344f79',far:'#304f70',city:'#435c80',bush:'#176b4e',leaf:'#29965a',ground:'#29395b'},
  sunset:{sky:'#ef9b79',cloud:'#ffe0b0',far:'#d68b82',city:'#bd8580',bush:'#528c4d',leaf:'#82b85a',ground:'#e7b36e'},
  ice:{sky:'#9edcf0',cloud:'#f2ffff',far:'#c3e8ed',city:'#a8d7df',bush:'#71b7a7',leaf:'#a6e3cf',ground:'#e8f4ec'},
- space:{sky:'#17153f',cloud:'#413c82',far:'#33316e',city:'#514a91',bush:'#343b83',leaf:'#6e68bd',ground:'#7864a9'}
+ space:{sky:'#11152f',cloud:'#554b88',far:'#272c55',city:'#39436f',bush:'#45466f',leaf:'#7772a5',ground:'#777b98'}
  };
  const p=palettes[m.id]||palettes.day;
  ctx.imageSmoothingEnabled=false;
  ctx.fillStyle=p.sky;ctx.fillRect(0,0,W,H);
  // Tiny, fixed pixel stars in night maps
  if(m.night){for(let i=0;i<64;i++){const x=(i*97+19)%W,y=(i*53+17)%300;ctx.fillStyle=i%5===0?'#ffe66b':'#d9eaff';ctx.fillRect(x,y,i%7===0?3:2,i%7===0?3:2)}}
- // Distant clouds drift slowly from right to left
+ // Pixel clouds on normal maps; blocky nebulae and a ringed planet in space.
  const cloudOffset=(time*10)%190;
- ctx.fillStyle=p.cloud;
- for(let i=0;i<6;i++){const x=Math.floor((i*190-cloudOffset+W+190)% (W+190))-95;const y=270+(i%3)*16;
-  ctx.fillRect(x,y,48,9);ctx.fillRect(x+8,y-8,28,9);ctx.fillRect(x+17,y-13,15,7);ctx.fillRect(x+39,y-4,17,8);
- }
+ if(m.id==='space'){
+  for(let i=0;i<5;i++){const x=Math.floor((i*190-cloudOffset+W+190)%(W+190))-95,y=72+(i%3)*67;ctx.fillStyle=i%2?'#35376f':'#4c376f';ctx.globalAlpha=.72;ctx.fillRect(x,y,58,9);ctx.fillRect(x+10,y-8,34,9);ctx.fillRect(x+21,y-14,18,7);ctx.fillRect(x+45,y+8,22,6);ctx.globalAlpha=1;ctx.fillStyle='#8170ad';ctx.globalAlpha=.42;ctx.fillRect(x+17,y-5,25,4);ctx.globalAlpha=1}
+  const px=545+Math.sin(time*.04)*5,py=91;ctx.fillStyle='#c2a4d5';ctx.fillRect(px-42,py-4,84,8);ctx.fillRect(px-34,py-10,68,5);ctx.fillStyle='#9b79b9';ctx.fillRect(px-25,py-25,50,50);ctx.fillStyle='#d9b8d7';ctx.fillRect(px-18,py-22,28,8);ctx.fillStyle='#735d9f';ctx.fillRect(px+9,py-12,13,26);ctx.fillStyle='#544d87';ctx.fillRect(px-15,py+13,29,8);
+  ctx.fillStyle='#8794b7';ctx.fillRect(86,228,28,5);ctx.fillRect(97,219,7,23);ctx.fillStyle='#8fd5e8';ctx.fillRect(91,223,5,7);ctx.fillRect(105,223,5,7);
+ }else{ctx.fillStyle=p.cloud;for(let i=0;i<6;i++){const x=Math.floor((i*190-cloudOffset+W+190)%(W+190))-95,y=270+(i%3)*16;ctx.fillRect(x,y,48,9);ctx.fillRect(x+8,y-8,28,9);ctx.fillRect(x+17,y-13,15,7);ctx.fillRect(x+39,y-4,17,8)}}
  // Distant skyline, moving more slowly than the foreground
- if(m.city||m.id==='day'||m.id==='ice'){
+ if(m.id==='space'){const sx=Math.floor(W-(time*8)%(W+90));ctx.fillStyle='#8794b7';ctx.fillRect(sx,175,38,7);ctx.fillRect(sx+13,164,12,29);ctx.fillStyle='#6dd2e8';ctx.fillRect(sx-7,177,7,4);ctx.fillRect(sx+38,177,7,4)}else if(m.city||m.id==='day'||m.id==='ice'){
   const cityOffset=(time*5)%58;
   for(let i=-1;i<15;i++){const baseX=Math.floor(i*58-cityOffset);const bh=24+((i*31+91)%58);
    ctx.fillStyle=p.far;ctx.fillRect(baseX,350-bh,39,bh);
@@ -172,54 +186,30 @@ function drawBg(t){
    for(let wy=350-bh+13;wy<345;wy+=12){ctx.fillRect(baseX+10,wy,4,5);ctx.fillRect(baseX+23,wy,4,5)}
   }
  }
- // Layered pixel hills and bushes scroll at a gentle, steady pace
+ // Foreground scenery keeps the same compact pixel-art language on every map.
  const hillOffset=(time*13)%100;
- ctx.fillStyle=p.bush;
- for(let i=-1;i<9;i++){const x=Math.floor(i*100-hillOffset);ctx.fillRect(x,344,72,17);ctx.fillRect(x+10,336,47,12);ctx.fillRect(x+23,330,24,10)}
- ctx.fillStyle=p.leaf;
- const leafOffset=(time*19)%42;
- for(let i=-1;i<19;i++){const x=Math.floor(i*42-leafOffset);ctx.fillRect(x,350,27,9);ctx.fillRect(x+7,343,15,8);ctx.fillRect(x+13,338,8,7)}
- // Pixel ground and a repeating tiled path
- ctx.fillStyle=p.ground;ctx.fillRect(0,365,W,29);
- ctx.fillStyle=m.id==='ice'?'#ffffff':m.night?'#5c8c79':m.id==='space'?'#b0a1dd':'#ffe0a0';
- for(let i=-1;i<36;i++){const x=Math.floor(i*24-((time*25)%24));ctx.fillRect(x,365,16,5);ctx.fillRect(x+4,370,8,3)}
- ctx.fillStyle=m.id==='ice'?'#b9e8e4':m.night?'#192b47':m.id==='space'?'#50458b':'#c88c54';
- ctx.fillRect(0,382,W,12);
- for(let i=-1;i<36;i++){const x=Math.floor(i*24-((time*25)%24));ctx.fillRect(x,382,12,3);ctx.fillRect(x+14,389,5,3)}
+ if(m.id==='space'){
+  ctx.fillStyle='#34395f';for(let i=-1;i<9;i++){const x=Math.floor(i*100-hillOffset);ctx.fillRect(x,344,72,17);ctx.fillRect(x+10,336,47,12);ctx.fillRect(x+23,330,24,10)}
+  ctx.fillStyle='#666b91';for(let i=-1;i<19;i++){const x=Math.floor(i*42-((time*19)%42));ctx.fillRect(x,350,27,9);ctx.fillRect(x+7,343,15,8);ctx.fillRect(x+13,338,8,7)}
+  ctx.fillStyle='#777b98';ctx.fillRect(0,365,W,29);ctx.fillStyle='#a5a9bd';for(let i=-1;i<36;i++){const x=Math.floor(i*24-((time*25)%24));ctx.fillRect(x,365,16,5);ctx.fillRect(x+4,370,8,3)}
+  ctx.fillStyle='#4b5276';ctx.fillRect(0,382,W,12);for(let i=-1;i<36;i++){const x=Math.floor(i*24-((time*25)%24));ctx.fillRect(x,382,12,3);ctx.fillRect(x+14,389,5,3)}
+  ctx.fillStyle='#565d80';for(let i=0;i<8;i++){const x=Math.floor((i*103-(time*15)%103+W)%W);ctx.fillRect(x,372,12,3);ctx.fillRect(x+3,369,6,3)}
+ }else{
+  ctx.fillStyle=p.bush;for(let i=-1;i<9;i++){const x=Math.floor(i*100-hillOffset);ctx.fillRect(x,344,72,17);ctx.fillRect(x+10,336,47,12);ctx.fillRect(x+23,330,24,10)}
+  ctx.fillStyle=p.leaf;const leafOffset=(time*19)%42;for(let i=-1;i<19;i++){const x=Math.floor(i*42-leafOffset);ctx.fillRect(x,350,27,9);ctx.fillRect(x+7,343,15,8);ctx.fillRect(x+13,338,8,7)}
+  ctx.fillStyle=p.ground;ctx.fillRect(0,365,W,29);ctx.fillStyle=m.id==='ice'?'#ffffff':m.night?'#5c8c79':'#ffe0a0';for(let i=-1;i<36;i++){const x=Math.floor(i*24-((time*25)%24));ctx.fillRect(x,365,16,5);ctx.fillRect(x+4,370,8,3)}
+  ctx.fillStyle=m.id==='ice'?'#b9e8e4':m.night?'#192b47':'#c88c54';ctx.fillRect(0,382,W,12);for(let i=-1;i<36;i++){const x=Math.floor(i*24-((time*25)%24));ctx.fillRect(x,382,12,3);ctx.fillRect(x+14,389,5,3)}
+ }
 }
 
-/* Real space environment: deep sky, layered nebulae, stars and planets */
-const spaceStars=Array.from({length:190},(_,i)=>({x:(i*173+31)%W,y:(i*97+19)%H,size:i%13===0?3:i%4===0?2:1,phase:(i*37)%100,depth:.18+(i%7)*.09}));
-function drawSpaceBackground(t){
- const time=t/1000;
- const sky=ctx.createLinearGradient(0,0,W,H);sky.addColorStop(0,'#050817');sky.addColorStop(.48,'#11102f');sky.addColorStop(1,'#080d20');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
- // Soft nebula clouds are layered at different depths, not repeated landscape tiles.
- const nebula=(x,y,rx,ry,color,alpha)=>{ctx.save();ctx.globalAlpha=alpha;ctx.translate(x,y);ctx.scale(rx,ry);const g=ctx.createRadialGradient(0,0,.05,0,0,1);g.addColorStop(0,color);g.addColorStop(.45,color);g.addColorStop(1,'transparent');ctx.fillStyle=g;ctx.fillRect(-1,-1,2,2);ctx.restore()};
- nebula(155+Math.sin(time*.07)*12,105,260,125,'#58358f',.27);
- nebula(505,255+Math.cos(time*.05)*10,300,155,'#164d82',.25);
- nebula(380,85,180,90,'#9b3d78',.12);
- // A faint diagonal Milky Way dust lane.
- ctx.save();ctx.translate(350,190);ctx.rotate(-.43);const band=ctx.createLinearGradient(0,-90,0,90);band.addColorStop(0,'transparent');band.addColorStop(.5,'#8e83c0');band.addColorStop(1,'transparent');ctx.globalAlpha=.12;ctx.fillStyle=band;ctx.fillRect(-420,-90,840,180);ctx.restore();
- // Distant stars drift subtly at different parallax speeds and twinkle.
- for(const st of spaceStars){const x=(st.x-time*st.depth*2.2+W)%W;const twinkle=.55+.45*Math.sin(time*1.7+st.phase);ctx.globalAlpha=twinkle;ctx.fillStyle=st.size===3?'#fff1c4':st.size===2?'#c9ddff':'#e5eaff';ctx.fillRect(Math.round(x),st.y,st.size,st.size);if(st.size===3&&twinkle>.88){ctx.fillRect(x-3,st.y+1,9,1);ctx.fillRect(x+1,st.y-3,1,9)}}
- ctx.globalAlpha=1;
- // Nearby ringed planet with shaded sphere and atmospheric rim.
- const px=555+Math.sin(time*.035)*5,py=82;
- ctx.save();ctx.translate(px,py);ctx.rotate(-.22);ctx.strokeStyle='#c3a5ed';ctx.globalAlpha=.62;ctx.lineWidth=7;ctx.beginPath();ctx.ellipse(0,0,77,20,0,0,Math.PI*2);ctx.stroke();ctx.globalAlpha=1;
- const pg=ctx.createRadialGradient(-17,-18,3,0,0,57);pg.addColorStop(0,'#e4b7dc');pg.addColorStop(.42,'#8e69b5');pg.addColorStop(.8,'#493b83');pg.addColorStop(1,'#171b45');ctx.fillStyle=pg;ctx.beginPath();ctx.arc(0,0,43,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#bba7f4';ctx.lineWidth=2;ctx.globalAlpha=.5;ctx.beginPath();ctx.arc(0,0,43,0,Math.PI*2);ctx.stroke();ctx.restore();ctx.globalAlpha=1;
- // Small distant moon and a slowly moving asteroid silhouette.
- ctx.fillStyle='#9bb4cf';ctx.beginPath();ctx.arc(112,275,17,0,Math.PI*2);ctx.fill();ctx.fillStyle='#7088a9';ctx.fillRect(105,266,6,4);ctx.fillRect(117,278,7,5);
- const ax=(W-(time*9)% (W+80));ctx.fillStyle='#66718d';ctx.beginPath();ctx.moveTo(ax,215);ctx.lineTo(ax+8,207);ctx.lineTo(ax+20,211);ctx.lineTo(ax+24,222);ctx.lineTo(ax+14,230);ctx.lineTo(ax+2,226);ctx.closePath();ctx.fill();ctx.fillStyle='#9aa5ba';ctx.fillRect(ax+7,213,5,3);
- // No horizon or ground: the playfield remains open space.
+function pipe(p){
+ const m=maps[mapIndex],x=Math.round(p.x),w=62;
+ const palettes={day:['#287b35','#91df54','#174b2b','#d5ff91'],night:['#285c91','#6fe4e7','#182e5d','#b1ffff'],sunset:['#a34e43','#f2a06b','#5c303e','#ffd19b'],ice:['#287b9b','#9cecf1','#174d70','#e0ffff'],space:['#55517f','#b4a2df','#282b52','#e4d7ff']};
+ const c=palettes[m.id]||palettes.day;
+ const body=(y,h)=>{if(h<=0)return;ctx.save();ctx.fillStyle=c[0];ctx.fillRect(x,y,w,h);ctx.fillStyle=c[1];ctx.fillRect(x+5,y,8,h);ctx.fillStyle=c[2];ctx.fillRect(x+w-9,y,6,h);ctx.fillStyle=c[3];ctx.globalAlpha=.72;ctx.fillRect(x+17,y,3,h);ctx.globalAlpha=1;ctx.strokeStyle='#172c35';ctx.lineWidth=3;ctx.strokeRect(x+1.5,y+1.5,w-3,Math.max(0,h-3));ctx.fillStyle=c[2];for(let yy=y+13;yy<y+h-5;yy+=24){ctx.fillRect(x+25,yy,5,3);ctx.fillRect(x+35,yy,5,3)}ctx.restore()};
+ const cap=(y)=>{ctx.save();ctx.fillStyle=c[2];ctx.fillRect(x-8,y+3,w+16,20);ctx.fillStyle=c[0];ctx.fillRect(x-7,y,w+14,18);ctx.fillStyle=c[1];ctx.fillRect(x-5,y+2,9,13);ctx.fillStyle=c[3];ctx.fillRect(x+9,y+3,w-20,4);ctx.fillStyle=c[2];ctx.fillRect(x+w+1,y+2,5,13);ctx.strokeStyle='#172c35';ctx.lineWidth=3;ctx.strokeRect(x-7,y,w+14,18);ctx.restore()};
+ body(0,p.top-20);body(p.bottom+20,H-p.bottom-49);cap(p.top-21);cap(p.bottom);
 }
-function drawSpacePipe(p){
- const x=Math.round(p.x),w=62;
- const panel=(y,h)=>{if(h<=0)return;ctx.save();ctx.shadowColor='#69d9ff';ctx.shadowBlur=10;const g=ctx.createLinearGradient(x,0,x+w,0);g.addColorStop(0,'#242b60');g.addColorStop(.22,'#7b78c7');g.addColorStop(.48,'#d0d5ff');g.addColorStop(.7,'#625aa8');g.addColorStop(1,'#1d2451');ctx.fillStyle=g;ctx.fillRect(x,y,w,h);ctx.shadowBlur=0;ctx.strokeStyle='#b9c9ff';ctx.lineWidth=2;ctx.strokeRect(x+1,y+1,w-2,h-2);ctx.fillStyle='#9cecff';ctx.fillRect(x+8,y,4,h);ctx.fillStyle='#302d69';ctx.fillRect(x+w-10,y,5,h);for(let yy=y+14;yy<y+h-8;yy+=27){ctx.fillStyle='#e7f2ff';ctx.fillRect(x+18,yy,4,3);ctx.fillRect(x+43,yy,4,3)}ctx.restore()};
- panel(0,p.top);panel(p.bottom,H-p.bottom);
- for(const y of [p.top-17,p.bottom]){ctx.save();ctx.shadowColor='#65eaff';ctx.shadowBlur=13;ctx.fillStyle='#8c8be0';ctx.fillRect(x-7,y,w+14,18);ctx.shadowBlur=0;ctx.strokeStyle='#d9f7ff';ctx.lineWidth=2;ctx.strokeRect(x-7,y,w+14,18);ctx.fillStyle='#54d8ed';ctx.fillRect(x-3,y+4,w+6,3);ctx.restore()}
-}
-
-function pipe(p){const m=maps[mapIndex];if(m.id==='space'){drawSpacePipe(p);return;}const pal=m.id==='ice'?['#238aab','#83e7f2','#15536f']:m.night?['#328d45','#8af15b','#19532e']:m.id==='space'?['#7654bd','#c7a2ff','#3b286f']:['#329b38','#91e64b','#1d672d'];ctx.lineWidth=3;ctx.strokeStyle='#172c25';ctx.fillStyle=pal[0];ctx.fillRect(p.x,0,62,p.top);ctx.strokeRect(p.x,0,62,p.top);ctx.fillRect(p.x,p.bottom,62,H-p.bottom-29);ctx.strokeRect(p.x,p.bottom,62,H-p.bottom-29);ctx.fillStyle=pal[1];ctx.fillRect(p.x+7,0,10,Math.max(0,p.top-22));ctx.fillRect(p.x+7,p.bottom+22,10,Math.max(0,H-p.bottom-51));ctx.fillStyle=pal[2];ctx.fillRect(p.x+48,0,8,p.top);ctx.fillRect(p.x+48,p.bottom,8,H-p.bottom-29);for(const y of [p.top-21,p.bottom]){ctx.fillStyle=pal[0];ctx.fillRect(p.x-7,y,76,23);ctx.strokeRect(p.x-7,y,76,23);ctx.fillStyle=pal[1];ctx.fillRect(p.x+1,y+4,9,14);ctx.fillRect(p.x+15,y+4,48,4)}}
 function drawBird(){const skin=skins.find(s=>s.id===selected)||skins[0];const colors={chicken:['#ffd34e','#fff2c2','#f39a32'],duck:['#79d7ff','#f4ffff','#f39a32'],owl:['#a97850','#f4d8a4','#f2a33a'],parrot:['#22bd77','#ffdb4a','#e94c3e'],penguin:['#28394d','#f7f7f2','#f4a33a'],eagle:['#9b6845','#f4dfbb','#eaa02d'],flamingo:['#ff8eb6','#ffe0e9','#e85b80'],peacock:['#168d9b','#54d5c4','#e9bb48'],phoenix:['#ed6538','#ffca45','#ffe66b']};const c=colors[skin.id]||colors.chicken;ctx.save();ctx.translate(Math.round(bird.x),Math.round(bird.y));ctx.rotate(bird.rot);ctx.imageSmoothingEnabled=false;
 const px=(x,y,w,h,col)=>{ctx.fillStyle=col;ctx.fillRect(x,y,w,h)};
 px(-17,-8,28,19,'#382b24');px(-14,-11,24,20,c[0]);px(-11,1,16,7,c[1]);
