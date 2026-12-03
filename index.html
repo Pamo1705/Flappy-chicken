@@ -541,6 +541,61 @@ body{min-height:100dvh;align-items:center;padding:clamp(6px,1.5vw,16px)}
  #levelEditor .actions button{min-height:27px;padding:4px}
  .footer{display:none}
 }
+
+/* Main menu gets its own roomy start screen instead of being squeezed over the playfield */
+.stage:has(>#menu:not(.hidden)){
+ width:min(100%,560px);
+ height:clamp(420px,68dvh,540px);
+ min-height:420px;
+ aspect-ratio:auto;
+}
+.stage:has(>#menu:not(.hidden))>canvas{
+ position:absolute;inset:0;width:100%;height:100%;
+ opacity:.38;object-fit:cover;
+}
+#menu.overlay{
+ position:absolute;inset:0;z-index:6;
+ display:flex;align-items:center;justify-content:center;
+ padding:12px;overflow:auto;background:#17233b38;
+}
+#menu .panel{
+ width:min(100%,430px);max-width:430px;
+ max-height:none;height:auto;overflow:visible;
+ display:flex;flex-direction:column;align-items:center;
+ justify-content:center;gap:8px;
+ padding:clamp(12px,2.4vw,20px);
+}
+#menu .panel:before{display:none}
+#menu .mascot{font-size:clamp(22px,4vh,34px);line-height:1;margin:0}
+#menu h1{font-size:clamp(15px,2.5vw,21px);line-height:1.45;margin:0}
+#menu p{font-size:clamp(18px,2.5vw,22px);line-height:1.1;margin:0;max-width:34ch}
+#menu .map-picker{margin:2px 0;width:100%}
+#menu .map-picker button{min-height:34px}
+#menu .panel>.pill{padding:7px 10px}
+#menu .actions{width:100%;max-width:350px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:2px 0}
+#menu .actions button{min-height:40px;padding:8px 5px}
+#menu .hint{font-size:clamp(15px,2vh,18px);line-height:1.1;margin:0}
+@media(max-width:480px) and (orientation:portrait){
+ .stage:has(>#menu:not(.hidden)){height:clamp(440px,66dvh,540px);min-height:440px;width:100%}
+ #menu.overlay{padding:9px}
+ #menu .panel{width:min(100%,390px);padding:12px 10px;gap:8px}
+ #menu .actions{grid-template-columns:1fr;max-width:300px;gap:7px}
+ #menu .actions button{min-height:37px}
+ #menu p{font-size:19px}
+}
+@media(max-height:560px) and (orientation:landscape){
+ .stage:has(>#menu:not(.hidden)){height:calc(100dvh - 60px);min-height:250px;width:min(100%,calc((100dvh - 60px)*1.77778))}
+ #menu .panel{width:min(92%,460px);padding:7px 12px;gap:4px}
+ #menu .mascot{font-size:20px}
+ #menu h1{font-size:13px;line-height:1.25}
+ #menu p{font-size:15px;line-height:1}
+ #menu .map-picker{margin:0;gap:5px}
+ #menu .map-picker button{min-height:26px}
+ #menu .panel>.pill{padding:4px 8px}
+ #menu .actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin:0}
+ #menu .actions button{min-height:27px;padding:4px;font-size:8px!important}
+ #menu .hint{font-size:13px}
+}
 </style></head>
 <body><main class="shell">
 <div class="topbar"><div class="brand">FLAPPY CHICKEN</div><div class="top-actions"><div class="pill"><span class="coin-label">COINS</span> <b id="wallet">0</b></div><button class="secondary" id="fullscreen" type="button">FULLSCREEN</button><button class="secondary" id="settingsOpen" type="button">SETTINGS</button></div></div>
