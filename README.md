@@ -23,13 +23,13 @@ Funktioniert direkt im Browser auf Smartphone, Tablet und Desktop. Für das best
 ## ✨ Features
 
 - Retro-Pixelgrafik mit handgezeichnetem Pixel-Huhn und klassischen Röhren
-- Fünf auswählbare Maps: Pixel-Wiese, Neon-Nacht, Sonnenuntergang, Eiswelt und Weltraum
+- Fünf auswählbare Maps: Pixel-Wiese, Neon-Nacht, Sonnenuntergang, Eiswelt und Weltraum mit Nebeln, Sternenfeldern, Planeten und Sci-Fi-Hindernissen
 - Huhn plus acht freischaltbare Vogel-Skins mit eigenem Look
 - Münzen, Shop und lokaler Highscore
 - Schild, Magnet, Zeitlupe und doppelte Münzen
 - Klassische grüne Flappy-Röhren mit glänzenden Kanten
 - Steigender Schwierigkeitsgrad
-- Responsive Darstellung für Handy, Tablet und Desktop mit Vollbildmodus
+- Responsive Darstellung für Handy, Tablet und Desktop – auch im normalen Fenstermodus, plus optionaler Vollbildmodus
 - Fortschritt wird lokal im Browser gespeichert
 
 ## 🚀 Lokal starten
