@@ -578,37 +578,48 @@ body{min-height:100dvh;align-items:center;padding:clamp(6px,1.5vw,16px)}
  #menu .hint{font-size:13px}
 }
 
-/* Skin picker: the skin list is the only scrollable menu area. */
-html,body{overflow:hidden}
-.overlay{overflow:hidden}
-.overlay>.panel{overflow:hidden}
-#skins .panel{display:flex;flex-direction:column;min-height:0;max-height:100%;overflow:hidden}
-#skins .skin-grid{
+
+/* Reliable skin-picker sizing: fixed panel bounds + one scrollable list. */
+#skins.overlay{align-items:center;justify-content:center;overflow:hidden}
+#skins>.panel{
+  box-sizing:border-box;
+  width:min(100%,520px);
+  height:calc(100% - 12px);
+  max-height:calc(100% - 12px);
+  min-height:0;
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  overflow:hidden;
+}
+#skins>.panel>h2,#skins>.panel>p,#skins>.panel>.actions{flex:0 0 auto}
+#skins>.panel>.skin-grid{
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-auto-rows:minmax(108px,auto);
   grid-template-rows:none;
-  grid-auto-rows:minmax(112px,auto);
   align-content:start;
   flex:1 1 0;
+  height:0;
   min-height:0;
   max-height:none;
-  overflow-x:hidden;
   overflow-y:auto;
+  overflow-x:hidden;
   overscroll-behavior:contain;
   -webkit-overflow-scrolling:touch;
   scrollbar-width:thin;
-  padding:5px 7px 10px;
 }
-#skins .skin{min-height:0}
-#skins .skin .bird{height:clamp(30px,7vw,48px);min-height:30px}
+#skins .skin{min-width:0;min-height:0}
+#skins .skin .bird{flex:0 0 auto}
+#skins .skin b{overflow-wrap:anywhere}
 #skins .skin button{flex:0 0 auto}
 @media(max-width:600px){
-  #skins .skin-grid{grid-auto-rows:minmax(104px,auto);gap:7px;padding:4px}
-  #skins .skin{padding:5px 3px}
-  #skins .skin .bird{height:clamp(28px,8vw,40px)}
+  #skins>.panel{width:100%;height:calc(100% - 8px);max-height:calc(100% - 8px);padding:7px;gap:3px}
+  #skins>.panel>.skin-grid{grid-auto-rows:minmax(100px,auto);gap:7px;padding:4px}
 }
 @media(max-height:520px) and (orientation:landscape){
-  #skins .skin-grid{grid-auto-rows:minmax(90px,auto)}
+  #skins>.panel{height:calc(100% - 6px);max-height:calc(100% - 6px);padding:4px;gap:2px}
+  #skins>.panel>.skin-grid{grid-auto-rows:minmax(88px,auto)}
 }
 
 </style></head>
